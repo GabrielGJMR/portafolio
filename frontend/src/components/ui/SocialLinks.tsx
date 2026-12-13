@@ -35,7 +35,7 @@ export function SocialLinks({
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
-          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ease-[var(--ease-soft)] ${ringClass}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-soft)] ${ringClass}`}
         >
           <img src={githubIcon} alt="" aria-hidden="true" className="h-5 w-5" />
         </a>
@@ -46,7 +46,7 @@ export function SocialLinks({
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp"
-          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ease-[var(--ease-soft)] ${ringClass}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-soft)] ${ringClass}`}
         >
           <img src={whatsappIcon} alt="" aria-hidden="true" className="h-5 w-5" />
         </a>
