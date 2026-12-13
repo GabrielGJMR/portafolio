@@ -115,12 +115,17 @@ export function Home() {
             <p className="text-xs font-semibold uppercase tracking-wide text-bone-100/60">
               Tecnologías que uso
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {Object.values(config.tech_stack)
-                .flat()
-                .map((tech) => (
-                  <TechChip key={tech} name={tech} />
-                ))}
+            <div className="mt-4 flex flex-col gap-4">
+              {Object.entries(config.tech_stack).map(([category, items]) => (
+                <div key={category}>
+                  <p className="text-xs font-semibold text-gold-400">{category}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {items.map((tech) => (
+                      <TechChip key={tech} name={tech} />
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </Reveal>
         )}
