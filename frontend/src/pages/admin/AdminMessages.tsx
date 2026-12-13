@@ -31,9 +31,9 @@ export function AdminMessages() {
     <div>
       <h1 className="font-display text-2xl tracking-tight text-navy-900">Mensajes de contacto</h1>
 
-      {messages === null && <p className="mt-6 text-sm text-navy-800/50">Cargando…</p>}
+      {messages === null && <p className="mt-6 text-sm text-navy-800/70">Cargando…</p>}
       {messages?.length === 0 && (
-        <p className="mt-6 text-sm text-navy-800/50">Todavía no has recibido mensajes.</p>
+        <p className="mt-6 text-sm text-navy-800/70">Todavía no has recibido mensajes.</p>
       )}
 
       <ul className="mt-6 flex flex-col gap-3">
@@ -48,11 +48,11 @@ export function AdminMessages() {
               <div>
                 <p className="font-medium text-navy-900">
                   {message.name}{' '}
-                  <a href={`mailto:${message.email}`} className="font-normal text-navy-800/60">
+                  <a href={`mailto:${message.email}`} className="font-normal text-navy-800/70">
                     ({message.email})
                   </a>
                 </p>
-                <time className="text-xs text-navy-800/40">
+                <time className="text-xs text-navy-800/70">
                   {dateFormatter.format(new Date(message.created_at))}
                 </time>
               </div>

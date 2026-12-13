@@ -36,7 +36,7 @@ export function AdminLogin() {
         <div className="flex flex-col items-center text-center">
           <img src={logo} alt="" className="h-12 w-12" />
           <h1 className="mt-4 font-display text-2xl tracking-tight text-navy-900">Panel admin</h1>
-          <p className="mt-1 text-sm text-navy-800/60">Solo para Gabriel Murillo</p>
+          <p className="mt-1 text-sm text-navy-800/70">Solo para Gabriel Murillo</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">

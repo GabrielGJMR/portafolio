@@ -57,7 +57,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-navy-800/60 hover:text-navy-900"
+                className="text-navy-800/70 hover:text-navy-900"
               >
                 GitHub
               </a>
@@ -67,7 +67,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
                 href={project.demo_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-navy-800/60 hover:text-navy-900"
+                className="text-navy-800/70 hover:text-navy-900"
               >
                 Demo
               </a>

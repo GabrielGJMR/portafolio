@@ -5,7 +5,7 @@ export function RequireAdmin() {
   const { status } = useAdminAuth()
 
   if (status === 'checking') {
-    return <p className="py-20 text-center text-sm text-navy-900/50">Verificando sesión…</p>
+    return <p className="py-20 text-center text-sm text-navy-900/70">Verificando sesión…</p>
   }
 
   if (status === 'anonymous') {

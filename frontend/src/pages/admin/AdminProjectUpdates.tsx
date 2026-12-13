@@ -122,7 +122,7 @@ export function AdminProjectUpdates() {
           <li key={entry.id} className="rounded-[var(--radius-card)] border border-navy-800/10 bg-white p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/50">
+                <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
                   {entry.entry_date}
                 </time>
                 <p className="mt-1 whitespace-pre-line text-navy-800/85">{entry.text}</p>
@@ -154,7 +154,7 @@ export function AdminProjectUpdates() {
           </li>
         ))}
         {updates?.length === 0 && (
-          <p className="text-sm text-navy-800/50">Todavía no hay entradas en la bitácora.</p>
+          <p className="text-sm text-navy-800/70">Todavía no hay entradas en la bitácora.</p>
         )}
       </ul>
     </div>

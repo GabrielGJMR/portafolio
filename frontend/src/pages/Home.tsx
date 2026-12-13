@@ -98,7 +98,7 @@ export function Home() {
 
         {config?.tech_stack && config.tech_stack.length > 0 && (
           <Reveal delay={100} className="mx-auto mt-12 max-w-6xl px-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-navy-800/50">
+            <p className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
               Tecnologías que uso
             </p>
             <div className="mt-3 flex flex-wrap gap-2">

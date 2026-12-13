@@ -39,7 +39,7 @@ export function AdminSiteConfig() {
     }
   }
 
-  if (!form) return <p className="text-sm text-navy-800/50">Cargando…</p>
+  if (!form) return <p className="text-sm text-navy-800/70">Cargando…</p>
 
   return (
     <div className="max-w-2xl">

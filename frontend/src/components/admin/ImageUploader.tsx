@@ -45,10 +45,12 @@ export function ImageUploader({
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-xs text-bone-100 shadow"
+            className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center"
             aria-label="Quitar imagen"
           >
-            ×
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-xs text-bone-100 shadow">
+              ×
+            </span>
           </button>
         </div>
       )}
@@ -64,9 +66,9 @@ export function ImageUploader({
         className="text-sm text-navy-800/70 file:mr-3 file:rounded-full file:border-0 file:bg-navy-900/5 file:px-4 file:py-2 file:text-sm file:font-medium file:text-navy-900"
       />
 
-      {uploading && <p className="text-xs text-navy-800/60">Subiendo…</p>}
+      {uploading && <p className="text-xs text-navy-800/70">Subiendo…</p>}
       {error && <p className="text-xs text-red-600">{error}</p>}
-      <p className="text-xs text-navy-800/40">Máx. 4MB. Se convierte automáticamente a WebP.</p>
+      <p className="text-xs text-navy-800/70">Máx. 4MB. Se convierte automáticamente a WebP.</p>
     </div>
   )
 }

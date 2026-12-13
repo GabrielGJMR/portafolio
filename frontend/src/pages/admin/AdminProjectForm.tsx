@@ -76,7 +76,7 @@ export function AdminProjectForm() {
     }
   }
 
-  if (loading) return <p className="text-sm text-navy-800/50">Cargando…</p>
+  if (loading) return <p className="text-sm text-navy-800/70">Cargando…</p>
 
   return (
     <div className="max-w-2xl">

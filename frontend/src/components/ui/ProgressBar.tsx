@@ -14,7 +14,7 @@ export function ProgressBar({ value, label = true }: { value: number; label?: bo
           style={{ width: `${clamped}%` }}
         />
       </div>
-      {label && <p className="mt-1 text-xs font-medium text-navy-800/60">{clamped}% completado</p>}
+      {label && <p className="mt-1 text-xs font-medium text-navy-800/70">{clamped}% completado</p>}
     </div>
   )
 }

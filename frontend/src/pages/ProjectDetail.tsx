@@ -101,7 +101,7 @@ export function ProjectDetail() {
           {project.updates.map((entry) => (
             <li key={entry.id} className="relative">
               <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-gold-500" />
-              <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/50">
+              <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
                 {dateFormatter.format(new Date(`${entry.entry_date}T00:00:00Z`))}
               </time>
               <p className="mt-1 whitespace-pre-line text-navy-800/85">{entry.text}</p>

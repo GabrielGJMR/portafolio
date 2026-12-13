@@ -52,9 +52,9 @@ export function AdminProjects() {
       </div>
 
       {error && <p className="mt-6 text-sm text-red-600">{error}</p>}
-      {!error && projects === null && <p className="mt-6 text-sm text-navy-800/50">Cargando…</p>}
+      {!error && projects === null && <p className="mt-6 text-sm text-navy-800/70">Cargando…</p>}
       {!error && projects !== null && projects.length === 0 && (
-        <p className="mt-6 text-sm text-navy-800/50">Todavía no tienes proyectos. Crea el primero.</p>
+        <p className="mt-6 text-sm text-navy-800/70">Todavía no tienes proyectos. Crea el primero.</p>
       )}
 
       <ul className="mt-6 flex flex-col gap-3">
@@ -69,7 +69,7 @@ export function AdminProjects() {
                   type="button"
                   onClick={() => handleMove(index, -1)}
                   disabled={index === 0}
-                  className="text-navy-800/50 disabled:opacity-20"
+                  className="flex h-11 w-11 items-center justify-center text-navy-800/70 disabled:opacity-20"
                   aria-label="Subir"
                 >
                   ▲
@@ -78,7 +78,7 @@ export function AdminProjects() {
                   type="button"
                   onClick={() => handleMove(index, 1)}
                   disabled={index === projects.length - 1}
-                  className="text-navy-800/50 disabled:opacity-20"
+                  className="flex h-11 w-11 items-center justify-center text-navy-800/70 disabled:opacity-20"
                   aria-label="Bajar"
                 >
                   ▼
@@ -88,14 +88,14 @@ export function AdminProjects() {
                 <p className="font-medium text-navy-900">
                   {project.title}
                   {project.is_hidden && (
-                    <span className="ml-2 rounded-full bg-navy-800/10 px-2 py-0.5 text-xs font-medium text-navy-800/60">
+                    <span className="ml-2 rounded-full bg-navy-800/10 px-2 py-0.5 text-xs font-medium text-navy-800/70">
                       Oculto
                     </span>
                   )}
                 </p>
                 <div className="mt-1 flex items-center gap-2">
                   <StatusBadge status={project.status} />
-                  <span className="text-xs text-navy-800/50">{project.progress}%</span>
+                  <span className="text-xs text-navy-800/70">{project.progress}%</span>
                 </div>
               </div>
             </div>

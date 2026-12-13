@@ -26,7 +26,7 @@ export function AdminLayout() {
             <span className="font-display text-base text-navy-900">Panel admin</span>
           </div>
           <div className="flex items-center gap-3 text-sm">
-            <span className="hidden text-navy-800/60 sm:inline">{username}</span>
+            <span className="hidden text-navy-800/70 sm:inline">{username}</span>
             <button
               type="button"
               onClick={handleLogout}
