@@ -49,6 +49,17 @@ body {
   color: var(--color-navy-900);
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Utilidades de movimiento reducido: respeta accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   *,

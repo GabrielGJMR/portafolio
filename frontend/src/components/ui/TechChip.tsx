@@ -1,0 +1,18 @@
+import { getTechIcon } from '../../lib/techIcons'
+
+const SIZES = {
+  sm: 'gap-1 px-2.5 py-0.5 text-xs',
+  md: 'gap-1.5 px-3 py-1.5 text-sm',
+}
+
+export function TechChip({ name, size = 'md' }: { name: string; size?: keyof typeof SIZES }) {
+  const icon = getTechIcon(name)
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-navy-900/5 font-medium text-navy-800/80 ${SIZES[size]}`}
+    >
+      {icon && <img src={icon} alt="" aria-hidden="true" className={size === 'sm' ? 'h-3 w-3' : 'h-4 w-4'} />}
+      {name}
+    </span>
+  )
+}
