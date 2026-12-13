@@ -31,7 +31,7 @@ export function AdminLogin() {
   }
 
   return (
-    <section className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4">
+    <section className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-4">
       <div className="w-full rounded-[var(--radius-card)] bg-white p-8 shadow-[var(--shadow-card)]">
         <div className="flex flex-col items-center text-center">
           <img src={logo} alt="" className="h-12 w-12" />

@@ -123,6 +123,7 @@ export function AdminSiteConfig() {
         <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
           Teléfono (WhatsApp)
           <input
+            type="tel"
             value={form.contact_phone ?? ''}
             onChange={(e) => setForm({ ...form, contact_phone: e.target.value || null })}
             placeholder="+506 8733-1224"
