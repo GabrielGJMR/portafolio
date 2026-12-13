@@ -36,20 +36,23 @@ export function Home() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(0_80_248_/_0.22),transparent)]"
         />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
-          <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400 shadow-[var(--shadow-soft)]">
+          <p className="animate-[fade-in_0.5s_ease-out_backwards] text-sm font-medium uppercase tracking-[0.25em] text-bone-100/50">
+            Bienvenido a mi portafolio
+          </p>
+          <span className="mt-4 animate-[fade-in_0.5s_ease-out_0.05s_backwards] rounded-full bg-gold-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400 shadow-[var(--shadow-soft)]">
             Liberia, Costa Rica
           </span>
-          <h1 className="mt-6 animate-[fade-in_0.6s_ease-out_0.05s_backwards] font-display text-5xl tracking-tight text-bone-100 sm:text-7xl">
+          <h1 className="mt-6 animate-[fade-in_0.6s_ease-out_0.1s_backwards] font-display text-5xl tracking-tight text-bone-100 sm:text-7xl">
             {config?.hero_name || 'Gabriel Murillo'}
           </h1>
           <span
             aria-hidden
-            className="mt-6 h-px w-16 animate-[fade-in_0.6s_ease-out_0.1s_backwards] bg-gold-500"
+            className="mt-6 h-px w-16 animate-[fade-in_0.6s_ease-out_0.15s_backwards] bg-gold-500"
           />
-          <p className="mt-6 max-w-xl animate-[fade-in_0.6s_ease-out_0.15s_backwards] text-lg leading-relaxed text-bone-100/75">
+          <p className="mt-6 max-w-xl animate-[fade-in_0.6s_ease-out_0.2s_backwards] text-lg leading-relaxed text-bone-100/75">
             {config?.hero_tagline || FALLBACK_TAGLINE}
           </p>
-          <div className="mt-10 flex animate-[fade-in_0.6s_ease-out_0.2s_backwards] flex-wrap items-center justify-center gap-4">
+          <div className="mt-10 flex animate-[fade-in_0.6s_ease-out_0.25s_backwards] flex-wrap items-center justify-center gap-4">
             <Link
               to="/proyectos"
               className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(0_80_248_/_0.6)]"
@@ -63,7 +66,7 @@ export function Home() {
               Contactarme
             </Link>
           </div>
-          <div className="mt-6 animate-[fade-in_0.6s_ease-out_0.25s_backwards]">
+          <div className="mt-6 animate-[fade-in_0.6s_ease-out_0.3s_backwards]">
             <SocialLinks config={config} variant="light" />
           </div>
         </div>
