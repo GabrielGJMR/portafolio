@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import logo from '../../assets/logo.svg'
+import logo from '../../assets/logo.png'
 import { api } from '../../lib/api'
 import type { SiteConfig } from '../../lib/types'
 import { SocialLinks } from '../ui/SocialLinks'

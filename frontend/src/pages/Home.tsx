@@ -33,7 +33,7 @@ export function Home() {
       <section className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(198_166_100_/_0.12),transparent)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(0_80_248_/_0.14),transparent)]"
         />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
           <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700 shadow-[var(--shadow-soft)]">
@@ -172,7 +172,7 @@ export function Home() {
             </p>
             <Link
               to="/contacto"
-              className="mt-7 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-900 shadow-[0_10px_30px_-12px_rgb(198_166_100_/_0.6)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(198_166_100_/_0.7)]"
+              className="mt-7 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(0_80_248_/_0.6)]"
             >
               Escribime
             </Link>

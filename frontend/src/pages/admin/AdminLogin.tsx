@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import logo from '../../assets/logo.svg'
+import logo from '../../assets/logo.png'
 import { ApiError } from '../../lib/adminApi'
 import { useAdminAuth } from '../../lib/AdminAuthContext'
 
