@@ -70,7 +70,7 @@ export function Home() {
       </section>
 
       {/* Quién soy + datos rápidos */}
-      <section className="relative bg-navy-950 py-20 sm:py-28">
+      <section className="relative bg-navy-950/60 py-20 sm:py-28">
         <Reveal className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-[1.3fr_1fr] sm:items-start">
           <div>
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
@@ -167,7 +167,7 @@ export function Home() {
 
       {/* CTA contacto */}
       <Reveal className="flex flex-1 flex-col">
-        <section className="relative flex flex-1 items-center justify-center overflow-hidden bg-navy-950 py-20 text-center text-bone-100 sm:py-28">
+        <section className="relative flex flex-1 items-center justify-center overflow-hidden bg-navy-950/60 py-20 text-center text-bone-100 sm:py-28">
           <div className="relative mx-auto max-w-2xl px-4">
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               ¿Tenés un proyecto en mente?
