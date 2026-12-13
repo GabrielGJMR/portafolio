@@ -1,6 +1,7 @@
 import apachemavenIcon from '../assets/logos/apachemaven.svg'
 import cloudinaryIcon from '../assets/logos/cloudinary.svg'
 import cplusplusIcon from '../assets/logos/cplusplus.svg'
+import dockerIcon from '../assets/logos/docker.svg'
 import fastapiIcon from '../assets/logos/fastapi.svg'
 import firebaseIcon from '../assets/logos/firebase.svg'
 import flaskIcon from '../assets/logos/flask.svg'
@@ -20,6 +21,7 @@ import springbootIcon from '../assets/logos/springboot.svg'
 import trelloIcon from '../assets/logos/trello.svg'
 import typescriptIcon from '../assets/logos/typescript.svg'
 import viteIcon from '../assets/logos/vite.svg'
+import vscodeIcon from '../assets/logos/vscode.svg'
 
 const TECH_ICONS: Record<string, string> = {
   react: reactIcon,
@@ -57,6 +59,10 @@ const TECH_ICONS: Record<string, string> = {
   qt: qtIcon,
   trello: trelloIcon,
   pycharm: pycharmIcon,
+  docker: dockerIcon,
+  'vs code': vscodeIcon,
+  vscode: vscodeIcon,
+  'visual studio code': vscodeIcon,
 }
 
 export function getTechIcon(name: string): string | undefined {
