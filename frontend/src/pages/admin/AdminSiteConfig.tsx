@@ -12,9 +12,27 @@ export function AdminSiteConfig() {
   useEffect(() => {
     adminApi.getSiteConfig().then((config) => {
       setForm(config)
-      setTechInput(config.tech_stack.join(', '))
+      setTechInput(
+        Object.entries(config.tech_stack)
+          .map(([category, items]) => `${category}: ${items.join(', ')}`)
+          .join('\n'),
+      )
     })
   }, [])
+
+  function parseTechInput(value: string): Record<string, string[]> {
+    const result: Record<string, string[]> = {}
+    for (const line of value.split('\n')) {
+      const [category, rest] = line.split(':')
+      if (!category || !rest) continue
+      const items = rest
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+      if (items.length > 0) result[category.trim()] = items
+    }
+    return result
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -25,10 +43,7 @@ export function AdminSiteConfig() {
     try {
       const updated = await adminApi.updateSiteConfig({
         ...form,
-        tech_stack: techInput
-          .split(',')
-          .map((t) => t.trim())
-          .filter(Boolean),
+        tech_stack: parseTechInput(techInput),
       })
       setForm(updated)
       setSaved(true)
@@ -75,12 +90,13 @@ export function AdminSiteConfig() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
-          Tecnologías (separadas por coma)
-          <input
+          Tecnologías (una categoría por línea: "Categoría: item1, item2")
+          <textarea
+            rows={7}
             value={techInput}
             onChange={(e) => setTechInput(e.target.value)}
-            placeholder="React, FastAPI, PostgreSQL, Python"
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            placeholder={'Lenguajes: Java, Python, TypeScript\nFrontend: React, Vite\nBackend: Spring Boot, Flask'}
+            className="resize-none rounded-lg border border-navy-800/20 px-4 py-2.5 font-mono text-sm outline-none focus:border-gold-500"
           />
         </label>
 

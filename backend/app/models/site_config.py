@@ -15,7 +15,7 @@ class SiteConfig(Base):
     hero_name: Mapped[str] = mapped_column(String(150), nullable=False, default="Gabriel Murillo")
     hero_tagline: Mapped[str] = mapped_column(String(300), nullable=False, default="")
     about_text: Mapped[str] = mapped_column(Text, nullable=False, default="")
-    tech_stack: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    tech_stack: Mapped[dict[str, list[str]]] = mapped_column(JSON, nullable=False, default=dict)
     github_url: Mapped[str] = mapped_column(String(300), nullable=False, default="")
     contact_email: Mapped[str | None] = mapped_column(String(150), nullable=True)
     contact_phone: Mapped[str | None] = mapped_column(String(30), nullable=True)

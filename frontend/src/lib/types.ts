@@ -44,7 +44,7 @@ export interface SiteConfig {
   hero_name: string
   hero_tagline: string
   about_text: string
-  tech_stack: string[]
+  tech_stack: Record<string, string[]>
   github_url: string
   contact_email: string | null
   contact_phone: string | null

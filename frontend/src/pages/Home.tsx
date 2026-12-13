@@ -96,15 +96,17 @@ export function Home() {
           </dl>
         </Reveal>
 
-        {config?.tech_stack && config.tech_stack.length > 0 && (
+        {config?.tech_stack && Object.keys(config.tech_stack).length > 0 && (
           <Reveal delay={100} className="mx-auto mt-12 max-w-6xl px-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
               Tecnologías que uso
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {config.tech_stack.map((tech) => (
-                <TechChip key={tech} name={tech} />
-              ))}
+              {Object.values(config.tech_stack)
+                .flat()
+                .map((tech) => (
+                  <TechChip key={tech} name={tech} />
+                ))}
             </div>
           </Reveal>
         )}
