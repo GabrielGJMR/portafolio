@@ -46,13 +46,13 @@ export function NeuralCanvas({
 
     function resize() {
       const rect = canvas!.getBoundingClientRect()
-      width = rect.width
-      height = rect.height
+      width = rect.width || window.innerWidth
+      height = rect.height || window.innerHeight
       canvas!.width = width * dpr
       canvas!.height = height * dpr
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.min(80, Math.max(20, Math.round((width * height) / 26000)))
+      const count = Math.min(90, Math.max(30, Math.round((width * height) / 20000)))
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -60,8 +60,8 @@ export function NeuralCanvas({
         baseY: 0,
         vx: (Math.random() - 0.5) * 0.14,
         vy: (Math.random() - 0.5) * 0.14,
-        r: 0.9 + Math.random() * 1.5,
-        o: 0.3 + Math.random() * 0.35,
+        r: 1.1 + Math.random() * 1.7,
+        o: 0.45 + Math.random() * 0.4,
         phase: Math.random() * Math.PI * 2,
       })).map((p) => ({ ...p, baseX: p.x, baseY: p.y }))
     }
@@ -150,6 +150,8 @@ export function NeuralCanvas({
     }
 
     resize()
+    const observer = new ResizeObserver(resize)
+    observer.observe(canvas)
     window.addEventListener('resize', resize)
     window.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('visibilitychange', handleVisibility)
@@ -162,6 +164,7 @@ export function NeuralCanvas({
 
     return () => {
       cancelAnimationFrame(raf)
+      observer.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('visibilitychange', handleVisibility)
