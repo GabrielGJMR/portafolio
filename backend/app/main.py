@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import get_settings
 from .core.security import require_admin
-from .routers import auth
+from .routers import auth, images, projects, projects_admin, site, site_admin, uploads
 
 settings = get_settings()
 
@@ -18,6 +18,12 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(projects.router)
+app.include_router(projects_admin.router)
+app.include_router(images.router)
+app.include_router(uploads.router)
+app.include_router(site.router)
+app.include_router(site_admin.router)
 
 
 @app.get("/api/health")
