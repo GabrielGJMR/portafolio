@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import get_settings
+from .core.security import require_admin
+from .routers import auth
 
 settings = get_settings()
 
@@ -15,7 +17,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
+
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/api/admin/me")
+def admin_me(username: str = Depends(require_admin)) -> dict[str, str]:
+    return {"username": username}
