@@ -8,6 +8,7 @@ import flaskIcon from '../assets/logos/flask.svg'
 import gitIcon from '../assets/logos/git.svg'
 import githubIcon from '../assets/logos/github.svg'
 import javaIcon from '../assets/logos/java.svg'
+import javascriptIcon from '../assets/logos/javascript.svg'
 import jwtIcon from '../assets/logos/jsonwebtokens.svg'
 import linuxIcon from '../assets/logos/linux.svg'
 import postgresqlIcon from '../assets/logos/postgresql.svg'
@@ -41,7 +42,8 @@ const TECH_ICONS: Record<string, string> = {
   python: pythonIcon,
   java: javaIcon,
   'javascript/typescript': typescriptIcon,
-  javascript: typescriptIcon,
+  javascript: javascriptIcon,
+  js: javascriptIcon,
   typescript: typescriptIcon,
   'c++': cplusplusIcon,
   cpp: cplusplusIcon,
