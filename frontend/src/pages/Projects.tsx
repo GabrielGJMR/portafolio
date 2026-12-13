@@ -21,23 +21,51 @@ export function Projects() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h1 className="font-display text-3xl tracking-tight text-bone-100">Proyectos</h1>
-      <p className="mt-2 max-w-xl text-bone-100/70">
-        Proyectos personales y freelance, con su avance y bitácora de desarrollo.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">
+            <span aria-hidden className="h-px w-6 bg-gold-500" />
+            Portafolio
+          </p>
+          <h1 className="mt-3 font-display text-4xl tracking-tight text-bone-100 sm:text-5xl">Proyectos</h1>
+          <p className="mt-3 max-w-xl text-bone-100/70">
+            Proyectos personales y freelance, con su avance y bitácora de desarrollo.
+          </p>
+        </div>
+        {!error && projects !== null && projects.length > 0 && (
+          <p className="whitespace-nowrap text-sm text-bone-100/50">
+            {projects.length} {projects.length === 1 ? 'proyecto' : 'proyectos'}
+          </p>
+        )}
+      </div>
 
-      <div className="mt-8">
+      <div className="mt-10">
         <StatusFilter value={status} onChange={setStatus} />
       </div>
 
-      <div className="mt-8">
-        {error && <StateMessage>No se pudieron cargar los proyectos. Intenta de nuevo más tarde.</StateMessage>}
-        {!error && projects === null && <StateMessage>Cargando proyectos…</StateMessage>}
+      <div className="mt-10">
+        {error && (
+          <div className="rounded-[var(--radius-card)] border border-dashed border-red-400/20 bg-navy-800 px-6 text-center shadow-[var(--shadow-soft)]">
+            <StateMessage>No se pudieron cargar los proyectos. Intenta de nuevo más tarde.</StateMessage>
+          </div>
+        )}
+        {!error && projects === null && (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-[22rem] animate-pulse rounded-[var(--radius-card)] border border-white/10 bg-navy-800"
+              />
+            ))}
+          </div>
+        )}
         {!error && projects !== null && projects.length === 0 && (
-          <StateMessage>No hay proyectos en este estado todavía.</StateMessage>
+          <div className="rounded-[var(--radius-card)] border border-dashed border-white/20 bg-navy-800 px-6 text-center shadow-[var(--shadow-soft)]">
+            <StateMessage>No hay proyectos en este estado todavía.</StateMessage>
+          </div>
         )}
         {!error && projects !== null && projects.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
