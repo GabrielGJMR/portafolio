@@ -7,8 +7,8 @@ const LABELS: Record<ProjectStatus, string> = {
 }
 
 const STYLES: Record<ProjectStatus, string> = {
-  planeado: 'bg-navy-800/10 text-navy-800',
-  en_desarrollo: 'bg-gold-500/15 text-gold-700',
+  planeado: 'bg-white/10 text-bone-100/80',
+  en_desarrollo: 'bg-gold-500/15 text-gold-400',
   terminado: 'bg-success-500/15 text-success-500',
 }
 

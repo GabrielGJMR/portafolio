@@ -31,8 +31,8 @@ export function AdminLogin() {
   }
 
   return (
-    <section className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-4">
-      <div className="w-full rounded-[var(--radius-card)] bg-white p-8 shadow-[var(--shadow-card)]">
+    <section className="flex min-h-dvh flex-col items-center justify-center bg-bone-100 px-4 text-navy-900">
+      <div className="w-full max-w-md rounded-[var(--radius-card)] bg-white p-8 shadow-[var(--shadow-card)]">
         <div className="flex flex-col items-center text-center">
           <span className="flex items-center rounded-xl bg-navy-900 px-3 py-2.5">
             <img src={logo} alt="" className="h-9 w-auto" />

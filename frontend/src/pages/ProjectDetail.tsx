@@ -36,7 +36,7 @@ export function ProjectDetail() {
     return (
       <section className="mx-auto max-w-2xl px-4 py-20 text-center">
         <StateMessage>Este proyecto no existe o ya no está disponible.</StateMessage>
-        <Link to="/proyectos" className="text-sm font-semibold text-gold-600 hover:text-gold-700">
+        <Link to="/proyectos" className="text-sm font-semibold text-gold-400 hover:text-white">
           ← Volver a proyectos
         </Link>
       </section>
@@ -50,9 +50,9 @@ export function ProjectDetail() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:py-20">
       <div className="relative overflow-hidden rounded-[var(--radius-card)]">
-        <NeuralCanvas variant="light" />
+        <NeuralCanvas variant="dark" />
         <div className="relative px-2 py-6">
-          <Link to="/proyectos" className="text-sm font-semibold text-gold-600 hover:text-gold-700">
+          <Link to="/proyectos" className="text-sm font-semibold text-gold-400 hover:text-white">
             ← Volver a proyectos
           </Link>
 
@@ -65,7 +65,7 @@ export function ProjectDetail() {
           )}
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="font-display text-3xl text-navy-900">{project.title}</h1>
+            <h1 className="font-display text-3xl text-bone-100">{project.title}</h1>
             <StatusBadge status={project.status} />
           </div>
 
@@ -73,7 +73,7 @@ export function ProjectDetail() {
             <ProgressBar value={project.progress} />
           </div>
 
-          <p className="mt-6 whitespace-pre-line leading-relaxed text-navy-800/85">
+          <p className="mt-6 whitespace-pre-line leading-relaxed text-bone-100/80">
             {project.description || project.summary}
           </p>
 
@@ -85,12 +85,12 @@ export function ProjectDetail() {
 
           <div className="mt-4 flex gap-4 text-sm font-semibold">
             {project.github_url && (
-              <a href={project.github_url} target="_blank" rel="noreferrer" className="text-navy-900 hover:text-gold-600">
+              <a href={project.github_url} target="_blank" rel="noreferrer" className="text-bone-100 hover:text-gold-400">
                 GitHub ↗
               </a>
             )}
             {project.demo_url && (
-              <a href={project.demo_url} target="_blank" rel="noreferrer" className="text-navy-900 hover:text-gold-600">
+              <a href={project.demo_url} target="_blank" rel="noreferrer" className="text-bone-100 hover:text-gold-400">
                 Demo ↗
               </a>
             )}
@@ -98,7 +98,7 @@ export function ProjectDetail() {
         </div>
       </div>
 
-      <h2 className="mt-12 font-display text-xl text-navy-900">Bitácora de avances</h2>
+      <h2 className="mt-12 font-display text-xl text-bone-100">Bitácora de avances</h2>
 
       {project.updates.length === 0 ? (
         <StateMessage>Todavía no hay avances registrados.</StateMessage>
@@ -107,10 +107,10 @@ export function ProjectDetail() {
           {project.updates.map((entry) => (
             <li key={entry.id} className="relative">
               <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-gold-500" />
-              <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
+              <time className="text-xs font-semibold uppercase tracking-wide text-bone-100/60">
                 {dateFormatter.format(new Date(`${entry.entry_date}T00:00:00Z`))}
               </time>
-              <p className="mt-1 whitespace-pre-line text-navy-800/85">{entry.text}</p>
+              <p className="mt-1 whitespace-pre-line text-bone-100/80">{entry.text}</p>
               {entry.image_id && (
                 <img
                   src={imageUrl(entry.image_id)!}

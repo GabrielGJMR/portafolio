@@ -34,8 +34,8 @@ export function Contact() {
   if (status === 'sent') {
     return (
       <section className="mx-auto max-w-xl px-4 py-20 text-center">
-        <h1 className="font-display text-3xl text-navy-900">¡Gracias por escribir!</h1>
-        <p className="mt-3 text-navy-800/75">Tu mensaje llegó correctamente. Te responderé pronto.</p>
+        <h1 className="font-display text-3xl text-bone-100">¡Gracias por escribir!</h1>
+        <p className="mt-3 text-bone-100/75">Tu mensaje llegó correctamente. Te responderé pronto.</p>
       </section>
     )
   }
@@ -44,18 +44,18 @@ export function Contact() {
 
   return (
     <section className="relative mx-auto max-w-xl overflow-hidden px-4 py-16 sm:py-20">
-      <NeuralCanvas variant="light" />
+      <NeuralCanvas variant="dark" />
       <div className="relative">
-      <h1 className="font-display text-3xl tracking-tight text-navy-900">Contacto</h1>
-      <p className="mt-2 text-navy-800/70">¿Tenés un proyecto en mente? Escribime.</p>
+      <h1 className="font-display text-3xl tracking-tight text-bone-100">Contacto</h1>
+      <p className="mt-2 text-bone-100/70">¿Tenés un proyecto en mente? Escribime.</p>
 
       {hasDirectContact && (
-        <dl className="mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] border border-navy-800/10 bg-white px-5 py-4 text-sm shadow-[var(--shadow-soft)] sm:flex-row sm:gap-8">
+        <dl className="mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] border border-white/10 bg-navy-800 px-5 py-4 text-sm shadow-[var(--shadow-soft)] sm:flex-row sm:gap-8">
           {config?.contact_email && (
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-gold-700">Correo</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-gold-400">Correo</dt>
               <dd className="mt-0.5">
-                <a href={`mailto:${config.contact_email}`} className="font-medium text-navy-900 hover:text-gold-600">
+                <a href={`mailto:${config.contact_email}`} className="font-medium text-bone-100 hover:text-gold-400">
                   {config.contact_email}
                 </a>
               </dd>
@@ -63,11 +63,11 @@ export function Contact() {
           )}
           {config?.contact_phone && (
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-gold-700">Teléfono</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-gold-400">Teléfono</dt>
               <dd className="mt-0.5">
                 <a
                   href={`tel:${config.contact_phone.replace(/[^+\d]/g, '')}`}
-                  className="font-medium text-navy-900 hover:text-gold-600"
+                  className="font-medium text-bone-100 hover:text-gold-400"
                 >
                   {config.contact_phone}
                 </a>
@@ -78,50 +78,50 @@ export function Contact() {
       )}
 
       <div className="mt-5">
-        <SocialLinks config={config} />
+        <SocialLinks config={config} variant="light" />
       </div>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Nombre
           <input
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
+            className="rounded-lg border border-white/15 bg-navy-800 px-4 py-2.5 text-bone-100 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Correo
           <input
             required
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
+            className="rounded-lg border border-white/15 bg-navy-800 px-4 py-2.5 text-bone-100 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Mensaje
           <textarea
             required
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="resize-none rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
+            className="resize-none rounded-lg border border-white/15 bg-navy-800 px-4 py-2.5 text-bone-100 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
         {status === 'error' && (
-          <p className="text-sm text-red-600">Hubo un problema al enviar tu mensaje. Intenta de nuevo.</p>
+          <p className="text-sm text-red-400">Hubo un problema al enviar tu mensaje. Intenta de nuevo.</p>
         )}
 
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 shadow-[var(--shadow-soft)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] disabled:opacity-60"
+          className="rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(0_80_248_/_0.6)] disabled:opacity-60"
         >
           {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
         </button>

@@ -34,24 +34,24 @@
   --font-display: 'Fraunces', 'Georgia', serif;
   --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
 
-  /* Radios y sombras consistentes */
+  /* Radios y sombras consistentes (pensadas para tarjetas claras sobre fondo oscuro) */
   --radius-card: 0.9rem;
-  --shadow-soft: 0 2px 10px -4px rgb(10 13 22 / 0.1), 0 1px 2px rgb(10 13 22 / 0.04);
-  --shadow-card: 0 10px 30px -12px rgb(10 13 22 / 0.25);
-  --shadow-lift: 0 24px 48px -16px rgb(10 13 22 / 0.3);
+  --shadow-soft: 0 2px 10px -4px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-card: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 24px 48px -16px rgb(0 0 0 / 0.7);
 
   /* Animaciones */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html,
 body {
-  background-color: var(--color-bone-100);
-  color: var(--color-navy-900);
+  background-color: var(--color-navy-900);
+  color: var(--color-bone-100);
 }
 
 @keyframes fade-in {

@@ -30,8 +30,8 @@ export function StatusFilter({
             aria-pressed={isActive}
             className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all duration-200 ease-[var(--ease-soft)] ${
               isActive
-                ? 'border-navy-900 bg-navy-900 text-bone-100 shadow-[var(--shadow-soft)]'
-                : 'border-navy-800/20 bg-white text-navy-800/70 hover:border-gold-500 hover:text-gold-700 hover:shadow-[var(--shadow-soft)]'
+                ? 'border-gold-500 bg-gold-500 text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)]'
+                : 'border-white/15 bg-navy-800 text-bone-100/70 hover:border-gold-500 hover:text-gold-400 hover:shadow-[var(--shadow-soft)]'
             }`}
           >
             {option.label}

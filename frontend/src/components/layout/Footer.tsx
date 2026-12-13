@@ -12,7 +12,7 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="mt-16 border-t border-navy-800/10 bg-navy-900 text-bone-100">
+    <footer className="mt-16 border-t border-white/10 bg-navy-900 text-bone-100">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
         <div className="group flex items-center gap-2">
           <img

@@ -7,14 +7,14 @@ export function ProgressBar({ value, label = true }: { value: number; label?: bo
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-2 w-full overflow-hidden rounded-full bg-navy-800/10"
+        className="h-2 w-full overflow-hidden rounded-full bg-white/10"
       >
         <div
           className="h-full rounded-full bg-gold-500 transition-[width] duration-700 ease-[var(--ease-soft)]"
           style={{ width: `${clamped}%` }}
         />
       </div>
-      {label && <p className="mt-1 text-xs font-medium text-navy-800/70">{clamped}% completado</p>}
+      {label && <p className="mt-1 text-xs font-medium text-bone-100/60">{clamped}% completado</p>}
     </div>
   )
 }

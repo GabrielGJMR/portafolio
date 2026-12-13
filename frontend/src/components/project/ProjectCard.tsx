@@ -10,10 +10,10 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
 
   return (
     <article
-      className="group flex animate-[fade-in_0.5s_ease-out_backwards] flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+      className="group flex animate-[fade-in_0.5s_ease-out_backwards] flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-navy-800 shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
     >
-      <div className="aspect-video w-full overflow-hidden bg-navy-900/5">
+      <div className="aspect-video w-full overflow-hidden bg-white/5">
         {cover ? (
           <img
             src={cover}
@@ -22,7 +22,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
             className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-soft)] group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-navy-900/20">
+          <div className="flex h-full w-full items-center justify-center text-white/20">
             <span className="font-display text-sm">Sin imagen</span>
           </div>
         )}
@@ -30,11 +30,11 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-lg text-navy-900">{project.title}</h3>
+          <h3 className="font-display text-lg text-bone-100">{project.title}</h3>
           <StatusBadge status={project.status} />
         </div>
 
-        <p className="flex-1 text-sm text-navy-800/75">{project.summary}</p>
+        <p className="flex-1 text-sm text-bone-100/70">{project.summary}</p>
 
         <div className="flex flex-wrap gap-1.5">
           {project.technologies.map((tech) => (
@@ -47,7 +47,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
         <div className="mt-1 flex items-center justify-between gap-3">
           <Link
             to={`/proyectos/${project.id}`}
-            className="text-sm font-semibold text-gold-600 transition-colors hover:text-gold-700"
+            className="text-sm font-semibold text-gold-400 transition-colors hover:text-white"
           >
             Ver bitácora →
           </Link>
@@ -57,7 +57,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-navy-800/70 hover:text-navy-900"
+                className="text-bone-100/60 hover:text-bone-100"
               >
                 GitHub
               </a>
@@ -67,7 +67,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
                 href={project.demo_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-navy-800/70 hover:text-navy-900"
+                className="text-bone-100/60 hover:text-bone-100"
               >
                 Demo
               </a>

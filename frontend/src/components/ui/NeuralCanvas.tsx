@@ -13,11 +13,10 @@ interface Particle {
 }
 
 /**
- * Textura decorativa ambiente: puntos que flotan despacio, con un leve brillo
- * que sigue al cursor y conexiones muy tenues entre los más cercanos. Pensada
- * para pasar casi desapercibida (no es un "panel de red neuronal"), solo dar
- * textura y vida a zonas vacías. Pointer-events-none, se detiene con
- * prefers-reduced-motion y cuando la pestaña no está visible.
+ * Fondo tipo "red neuronal": puntos que flotan con deriva orgánica, se
+ * conectan entre sí al acercarse y reaccionan a un brillo que sigue al
+ * cursor. Pointer-events-none, se detiene con prefers-reduced-motion y
+ * cuando la pestaña no está visible.
  */
 export function NeuralCanvas({
   variant = 'light',
@@ -53,23 +52,23 @@ export function NeuralCanvas({
       canvas!.height = height * dpr
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.min(42, Math.max(10, Math.round((width * height) / 30000)))
+      const count = Math.min(90, Math.max(24, Math.round((width * height) / 14000)))
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         baseX: 0,
         baseY: 0,
-        vx: (Math.random() - 0.5) * 0.12,
-        vy: (Math.random() - 0.5) * 0.12,
-        r: 0.8 + Math.random() * 1.4,
-        o: 0.25 + Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: (Math.random() - 0.5) * 0.16,
+        r: 1 + Math.random() * 1.8,
+        o: 0.45 + Math.random() * 0.4,
         phase: Math.random() * Math.PI * 2,
       })).map((p) => ({ ...p, baseX: p.x, baseY: p.y }))
     }
 
     function draw() {
       ctx!.clearRect(0, 0, width, height)
-      const linkDist = 95
+      const linkDist = 140
 
       t += 0.006
       for (const p of particles) {
@@ -105,7 +104,7 @@ export function NeuralCanvas({
           const q = particles[j]
           const dist = Math.hypot(p.x - q.x, p.y - q.y)
           if (dist < linkDist) {
-            ctx!.strokeStyle = `rgba(${rgb}, ${0.07 * (1 - dist / linkDist)})`
+            ctx!.strokeStyle = `rgba(${rgb}, ${0.22 * (1 - dist / linkDist)})`
             ctx!.lineWidth = 1
             ctx!.beginPath()
             ctx!.moveTo(p.x, p.y)
@@ -116,11 +115,11 @@ export function NeuralCanvas({
       }
 
       if (mouse.x > -9000) {
-        const glow = ctx!.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 140)
-        glow.addColorStop(0, `rgba(${rgb}, 0.1)`)
+        const glow = ctx!.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170)
+        glow.addColorStop(0, `rgba(${rgb}, 0.18)`)
         glow.addColorStop(1, `rgba(${rgb}, 0)`)
         ctx!.fillStyle = glow
-        ctx!.fillRect(mouse.x - 140, mouse.y - 140, 280, 280)
+        ctx!.fillRect(mouse.x - 170, mouse.y - 170, 340, 340)
       }
 
       for (const p of particles) {
