@@ -13,10 +13,10 @@ interface Particle {
 }
 
 /**
- * Fondo tipo "red neuronal": puntos que flotan con deriva orgánica, se
- * conectan entre sí al acercarse y reaccionan a un brillo que sigue al
- * cursor. Pointer-events-none, se detiene con prefers-reduced-motion y
- * cuando la pestaña no está visible.
+ * Fondo tipo "red neuronal": puntos que flotan con deriva orgánica y se
+ * conectan con líneas entre sí y con el cursor cuando están cerca.
+ * Pointer-events-none, se detiene con prefers-reduced-motion y cuando la
+ * pestaña no está visible.
  */
 export function NeuralCanvas({
   variant = 'light',
@@ -112,14 +112,16 @@ export function NeuralCanvas({
             ctx!.stroke()
           }
         }
-      }
 
-      if (mouse.x > -9000) {
-        const glow = ctx!.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170)
-        glow.addColorStop(0, `rgba(${rgb}, 0.18)`)
-        glow.addColorStop(1, `rgba(${rgb}, 0)`)
-        ctx!.fillStyle = glow
-        ctx!.fillRect(mouse.x - 170, mouse.y - 170, 340, 340)
+        const distM = Math.hypot(p.x - mouse.x, p.y - mouse.y)
+        if (distM < linkDist) {
+          ctx!.strokeStyle = `rgba(${rgb}, ${0.32 * (1 - distM / linkDist)})`
+          ctx!.lineWidth = 1
+          ctx!.beginPath()
+          ctx!.moveTo(p.x, p.y)
+          ctx!.lineTo(mouse.x, mouse.y)
+          ctx!.stroke()
+        }
       }
 
       for (const p of particles) {

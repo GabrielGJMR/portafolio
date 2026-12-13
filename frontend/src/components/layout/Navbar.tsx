@@ -18,7 +18,7 @@ export function Navbar() {
   }, [location.pathname])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 shadow-[0_1px_0_rgb(0_0_0_/_0.2),0_8px_24px_-16px_rgb(0_0_0_/_0.5)] backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/55 shadow-[0_1px_0_rgb(0_0_0_/_0.2),0_8px_24px_-16px_rgb(0_0_0_/_0.5)] backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <NavLink to="/" className="group flex items-center gap-2 font-display text-lg text-bone-100">
           <img
