@@ -1,0 +1,62 @@
+/*
+  Tokens de diseño del portafolio: un solo lugar para colores, tipografías
+  y espaciado. Cambiar aquí se refleja en todo el sitio (utilidades Tailwind
+  tipo `bg-navy`, `text-gold`, `font-display`, etc.).
+*/
+@import 'tailwindcss';
+
+@theme {
+  /* Paleta: azul marino / dorado mate / blanco hueso */
+  --color-navy-950: #060f1f;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #142a4d;
+  --color-navy-700: #1f3a63;
+  --color-navy-600: #2d4f7c;
+
+  --color-gold-400: #d4b86a;
+  --color-gold-500: #c6a664;
+  --color-gold-600: #a98a49;
+  --color-gold-700: #8a6f38;
+
+  --color-bone-50: #fdfcf9;
+  --color-bone-100: #f8f6f1;
+  --color-bone-200: #efebe1;
+  --color-bone-300: #e2dbcb;
+
+  --color-success-500: #4f9d6e;
+  --color-warning-500: #c6a664;
+  --color-info-500: #2d4f7c;
+
+  /* Tipografía */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Radios y sombras consistentes */
+  --radius-card: 0.9rem;
+  --shadow-card: 0 10px 30px -12px rgb(11 31 58 / 0.25);
+
+  /* Animaciones */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-bone-100);
+  color: var(--color-navy-900);
+}
+
+/* Utilidades de movimiento reducido: respeta accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
