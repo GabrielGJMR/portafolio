@@ -46,6 +46,7 @@ export interface SiteConfig {
   about_text: string
   tech_stack: Record<string, string[]>
   github_url: string
+  instagram_url: string | null
   contact_email: string | null
   contact_phone: string | null
 }

@@ -9,6 +9,7 @@ class SiteConfigOut(BaseModel):
     about_text: str
     tech_stack: dict[str, list[str]]
     github_url: str
+    instagram_url: str | None
     contact_email: str | None
     contact_phone: str | None
 
@@ -21,6 +22,7 @@ class SiteConfigUpdate(BaseModel):
     about_text: str | None = None
     tech_stack: dict[str, list[str]] | None = None
     github_url: str | None = Field(default=None, max_length=300)
+    instagram_url: str | None = Field(default=None, max_length=300)
     contact_email: EmailStr | None = None
     contact_phone: str | None = Field(default=None, max_length=30)
 

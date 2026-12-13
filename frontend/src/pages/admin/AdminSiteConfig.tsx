@@ -111,6 +111,17 @@ export function AdminSiteConfig() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+          Instagram
+          <input
+            type="url"
+            value={form.instagram_url ?? ''}
+            onChange={(e) => setForm({ ...form, instagram_url: e.target.value || null })}
+            placeholder="https://www.instagram.com/tu_usuario"
+            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+          />
+        </label>
+
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
           Correo de contacto
           <input
             type="email"
