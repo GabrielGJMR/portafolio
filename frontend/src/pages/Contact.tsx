@@ -47,7 +47,7 @@ export function Contact() {
       <p className="mt-2 text-navy-800/70">¿Tenés un proyecto en mente? Escribime.</p>
 
       {hasDirectContact && (
-        <dl className="mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] border border-navy-800/10 bg-white px-5 py-4 text-sm sm:flex-row sm:gap-8">
+        <dl className="mt-6 flex flex-col gap-2 rounded-[var(--radius-card)] border border-navy-800/10 bg-white px-5 py-4 text-sm shadow-[var(--shadow-soft)] sm:flex-row sm:gap-8">
           {config?.contact_email && (
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-gold-700">Correo</dt>
@@ -85,7 +85,7 @@ export function Contact() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 outline-none transition-colors focus:border-gold-500"
+            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
@@ -96,7 +96,7 @@ export function Contact() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 outline-none transition-colors focus:border-gold-500"
+            className="rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
@@ -107,7 +107,7 @@ export function Contact() {
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="resize-none rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 outline-none transition-colors focus:border-gold-500"
+            className="resize-none rounded-lg border border-navy-800/20 bg-white px-4 py-2.5 text-navy-900 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]"
           />
         </label>
 
@@ -118,7 +118,7 @@ export function Contact() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 transition-transform duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 disabled:opacity-60"
+          className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 shadow-[var(--shadow-soft)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] disabled:opacity-60"
         >
           {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
         </button>

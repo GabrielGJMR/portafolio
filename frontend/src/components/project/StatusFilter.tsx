@@ -28,10 +28,10 @@ export function StatusFilter({
             type="button"
             onClick={() => onChange(option.value)}
             aria-pressed={isActive}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-200 ease-[var(--ease-soft)] ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all duration-200 ease-[var(--ease-soft)] ${
               isActive
-                ? 'border-navy-900 bg-navy-900 text-bone-100'
-                : 'border-navy-800/20 text-navy-800/70 hover:border-gold-500 hover:text-gold-700'
+                ? 'border-navy-900 bg-navy-900 text-bone-100 shadow-[var(--shadow-soft)]'
+                : 'border-navy-800/20 bg-white text-navy-800/70 hover:border-gold-500 hover:text-gold-700 hover:shadow-[var(--shadow-soft)]'
             }`}
           >
             {option.label}

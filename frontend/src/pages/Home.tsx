@@ -30,36 +30,42 @@ export function Home() {
   return (
     <div className="flex min-h-full flex-col">
       {/* Hero */}
-      <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
-        <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
-          Liberia, Costa Rica
-        </span>
-        <h1 className="mt-6 animate-[fade-in_0.6s_ease-out_0.05s_backwards] font-display text-5xl tracking-tight text-navy-900 sm:text-7xl">
-          {config?.hero_name || 'Gabriel Murillo'}
-        </h1>
-        <span
+      <section className="relative overflow-hidden">
+        <div
           aria-hidden
-          className="mt-6 h-px w-16 animate-[fade-in_0.6s_ease-out_0.1s_backwards] bg-gold-500"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(198_166_100_/_0.12),transparent)]"
         />
-        <p className="mt-6 max-w-xl animate-[fade-in_0.6s_ease-out_0.15s_backwards] text-lg leading-relaxed text-navy-800/80">
-          {config?.hero_tagline || FALLBACK_TAGLINE}
-        </p>
-        <div className="mt-10 flex animate-[fade-in_0.6s_ease-out_0.2s_backwards] flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/proyectos"
-            className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 transition-transform duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5"
-          >
-            Ver proyectos
-          </Link>
-          <Link
-            to="/contacto"
-            className="rounded-full border border-gold-500 px-6 py-3 text-sm font-semibold text-navy-900 transition-transform duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:bg-gold-500/10"
-          >
-            Contactarme
-          </Link>
-        </div>
-        <div className="mt-6 animate-[fade-in_0.6s_ease-out_0.25s_backwards]">
-          <SocialLinks config={config} />
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
+          <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700 shadow-[var(--shadow-soft)]">
+            Liberia, Costa Rica
+          </span>
+          <h1 className="mt-6 animate-[fade-in_0.6s_ease-out_0.05s_backwards] font-display text-5xl tracking-tight text-navy-900 sm:text-7xl">
+            {config?.hero_name || 'Gabriel Murillo'}
+          </h1>
+          <span
+            aria-hidden
+            className="mt-6 h-px w-16 animate-[fade-in_0.6s_ease-out_0.1s_backwards] bg-gold-500"
+          />
+          <p className="mt-6 max-w-xl animate-[fade-in_0.6s_ease-out_0.15s_backwards] text-lg leading-relaxed text-navy-800/80">
+            {config?.hero_tagline || FALLBACK_TAGLINE}
+          </p>
+          <div className="mt-10 flex animate-[fade-in_0.6s_ease-out_0.2s_backwards] flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/proyectos"
+              className="rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 shadow-[var(--shadow-soft)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]"
+            >
+              Ver proyectos
+            </Link>
+            <Link
+              to="/contacto"
+              className="rounded-full border border-gold-500 px-6 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:bg-gold-500/10 hover:shadow-[var(--shadow-soft)]"
+            >
+              Contactarme
+            </Link>
+          </div>
+          <div className="mt-6 animate-[fade-in_0.6s_ease-out_0.25s_backwards]">
+            <SocialLinks config={config} />
+          </div>
         </div>
       </section>
 
@@ -67,7 +73,13 @@ export function Home() {
       <section className="bg-white py-20 sm:py-28">
         <Reveal className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-[1.3fr_1fr] sm:items-start">
           <div>
-            <h2 className="font-display text-3xl tracking-tight text-navy-900">Quién soy</h2>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
+              <span aria-hidden className="h-px w-6 bg-gold-500" />
+              Quién soy
+            </p>
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-navy-900">
+              Estudiante, ingeniero en formación y freelance
+            </h2>
             <p className="mt-5 leading-relaxed text-navy-800/80">
               {config?.about_text
                 ? config.about_text.split('\n')[0]
@@ -85,7 +97,7 @@ export function Home() {
             {FACTS.map((fact) => (
               <div
                 key={fact.label}
-                className="rounded-[var(--radius-card)] border border-navy-800/10 bg-bone-100 px-5 py-4 transition-colors duration-200 ease-[var(--ease-soft)] hover:border-gold-500/40"
+                className="rounded-[var(--radius-card)] border border-navy-800/10 bg-white px-5 py-4 shadow-[var(--shadow-soft)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-[var(--shadow-card)]"
               >
                 <dt className="text-xs font-semibold uppercase tracking-wide text-gold-700">
                   {fact.label}
@@ -114,8 +126,14 @@ export function Home() {
 
       {/* Proyectos destacados */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
-        <Reveal className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-3xl tracking-tight text-navy-900">Proyectos recientes</h2>
+        <Reveal className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
+              <span aria-hidden className="h-px w-6 bg-gold-500" />
+              Portafolio
+            </p>
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-navy-900">Proyectos recientes</h2>
+          </div>
           {projects.length > 0 && (
             <Link
               to="/proyectos"
@@ -133,7 +151,7 @@ export function Home() {
           </Reveal>
         ) : (
           <Reveal delay={80}>
-            <div className="mt-8 rounded-[var(--radius-card)] border border-dashed border-navy-800/20 bg-bone-100 px-6 py-10 text-center">
+            <div className="mt-8 rounded-[var(--radius-card)] border border-dashed border-navy-800/20 bg-white px-6 py-10 text-center shadow-[var(--shadow-soft)]">
               <p className="text-navy-800/70">
                 Estoy documentando mis proyectos — vuelve pronto para verlos aquí.
               </p>
@@ -154,7 +172,7 @@ export function Home() {
             </p>
             <Link
               to="/contacto"
-              className="mt-7 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-900 transition-transform duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5"
+              className="mt-7 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-900 shadow-[0_10px_30px_-12px_rgb(198_166_100_/_0.6)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(198_166_100_/_0.7)]"
             >
               Escribime
             </Link>

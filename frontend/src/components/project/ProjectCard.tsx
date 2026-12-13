@@ -10,7 +10,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
 
   return (
     <article
-      className="group flex animate-[fade-in_0.5s_ease-out_backwards] flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-soft)] hover:-translate-y-1"
+      className="group flex animate-[fade-in_0.5s_ease-out_backwards] flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
     >
       <div className="aspect-video w-full overflow-hidden bg-navy-900/5">
