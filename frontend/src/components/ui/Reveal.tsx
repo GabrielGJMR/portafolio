@@ -26,6 +26,15 @@ export function Reveal({
       return
     }
 
+    // Si el elemento ya está en pantalla al montarse (páginas cortas con poco
+    // contenido, o un salto de scroll instantáneo), revela de una vez en vez
+    // de esperar a un IntersectionObserver que puede no llegar a disparar.
+    const rect = node.getBoundingClientRect()
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setVisible(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

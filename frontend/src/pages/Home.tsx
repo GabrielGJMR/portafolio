@@ -111,24 +111,34 @@ export function Home() {
       </section>
 
       {/* Proyectos destacados */}
-      {projects.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
-          <Reveal className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-3xl tracking-tight text-navy-900">Proyectos recientes</h2>
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
+        <Reveal className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-3xl tracking-tight text-navy-900">Proyectos recientes</h2>
+          {projects.length > 0 && (
             <Link
               to="/proyectos"
               className="text-sm font-semibold text-gold-600 transition-colors hover:text-gold-700"
             >
               Ver todos →
             </Link>
-          </Reveal>
+          )}
+        </Reveal>
+        {projects.length > 0 ? (
           <Reveal delay={80} className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </Reveal>
-        </section>
-      )}
+        ) : (
+          <Reveal delay={80}>
+            <div className="mt-8 rounded-[var(--radius-card)] border border-dashed border-navy-800/20 bg-bone-100 px-6 py-10 text-center">
+              <p className="text-navy-800/70">
+                Estoy documentando mis proyectos — vuelve pronto para verlos aquí.
+              </p>
+            </div>
+          </Reveal>
+        )}
+      </section>
 
       {/* CTA contacto */}
       <Reveal>
