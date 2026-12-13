@@ -18,7 +18,7 @@ export function Footer() {
           <img
             src={logo}
             alt="Logo de Gabriel Murillo"
-            className="h-8 w-8 transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
+            className="h-8 w-auto transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
           />
           <div>
             <p className="font-display text-base">Gabriel Murillo</p>

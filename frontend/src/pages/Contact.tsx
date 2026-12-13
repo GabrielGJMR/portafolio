@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react'
+import { NeuralCanvas } from '../components/ui/NeuralCanvas'
 import { SocialLinks } from '../components/ui/SocialLinks'
 import { api } from '../lib/api'
 import type { SiteConfig } from '../lib/types'
@@ -42,7 +43,9 @@ export function Contact() {
   const hasDirectContact = config?.contact_email || config?.contact_phone
 
   return (
-    <section className="mx-auto max-w-xl px-4 py-16 sm:py-20">
+    <section className="relative mx-auto max-w-xl overflow-hidden px-4 py-16 sm:py-20">
+      <NeuralCanvas variant="light" />
+      <div className="relative">
       <h1 className="font-display text-3xl tracking-tight text-navy-900">Contacto</h1>
       <p className="mt-2 text-navy-800/70">¿Tenés un proyecto en mente? Escribime.</p>
 
@@ -123,6 +126,7 @@ export function Contact() {
           {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
         </button>
       </form>
+      </div>
     </section>
   )
 }

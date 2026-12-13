@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ProjectCard } from '../components/project/ProjectCard'
 import { StatusFilter } from '../components/project/StatusFilter'
+import { NeuralCanvas } from '../components/ui/NeuralCanvas'
 import { StateMessage } from '../components/ui/StateMessage'
 import { api } from '../lib/api'
 import type { ProjectPublic, ProjectStatus } from '../lib/types'
@@ -21,13 +22,18 @@ export function Projects() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h1 className="font-display text-3xl tracking-tight text-navy-900">Proyectos</h1>
-      <p className="mt-2 max-w-xl text-navy-800/70">
-        Proyectos personales y freelance, con su avance y bitácora de desarrollo.
-      </p>
+      <div className="relative overflow-hidden rounded-[var(--radius-card)]">
+        <NeuralCanvas variant="light" />
+        <div className="relative px-2 py-6">
+          <h1 className="font-display text-3xl tracking-tight text-navy-900">Proyectos</h1>
+          <p className="mt-2 max-w-xl text-navy-800/70">
+            Proyectos personales y freelance, con su avance y bitácora de desarrollo.
+          </p>
 
-      <div className="mt-8">
-        <StatusFilter value={status} onChange={setStatus} />
+          <div className="mt-8">
+            <StatusFilter value={status} onChange={setStatus} />
+          </div>
+        </div>
       </div>
 
       <div className="mt-8">

@@ -24,7 +24,7 @@ export function Navbar() {
           <img
             src={logo}
             alt=""
-            className="h-9 w-9 transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
+            className="h-9 w-auto transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
           />
           <span>Gabriel Murillo</span>
         </NavLink>
