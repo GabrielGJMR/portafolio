@@ -28,7 +28,7 @@ export function Home() {
   }, [])
 
   return (
-    <>
+    <div className="flex min-h-full flex-col">
       {/* Hero */}
       <section className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
         <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
@@ -143,8 +143,8 @@ export function Home() {
       </section>
 
       {/* CTA contacto */}
-      <Reveal>
-        <section className="bg-navy-900 py-20 text-center text-bone-100 sm:py-28">
+      <Reveal className="flex flex-1 flex-col">
+        <section className="flex flex-1 items-center justify-center bg-navy-900 py-20 text-center text-bone-100 sm:py-28">
           <div className="mx-auto max-w-2xl px-4">
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               ¿Tenés un proyecto en mente?
@@ -161,6 +161,6 @@ export function Home() {
           </div>
         </section>
       </Reveal>
-    </>
+    </div>
   )
 }
