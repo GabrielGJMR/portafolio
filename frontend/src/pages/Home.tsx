@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ProjectCard } from '../components/project/ProjectCard'
-import { NeuralCanvas } from '../components/ui/NeuralCanvas'
 import { Reveal } from '../components/ui/Reveal'
 import { SocialLinks } from '../components/ui/SocialLinks'
 import { TechChip } from '../components/ui/TechChip'
@@ -36,7 +35,6 @@ export function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgb(0_80_248_/_0.22),transparent)]"
         />
-        <NeuralCanvas variant="dark" />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
           <span className="animate-[fade-in_0.5s_ease-out_backwards] rounded-full bg-gold-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400 shadow-[var(--shadow-soft)]">
             Liberia, Costa Rica
@@ -170,7 +168,6 @@ export function Home() {
       {/* CTA contacto */}
       <Reveal className="flex flex-1 flex-col">
         <section className="relative flex flex-1 items-center justify-center overflow-hidden bg-navy-950 py-20 text-center text-bone-100 sm:py-28">
-          <NeuralCanvas variant="dark" />
           <div className="relative mx-auto max-w-2xl px-4">
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               ¿Tenés un proyecto en mente?

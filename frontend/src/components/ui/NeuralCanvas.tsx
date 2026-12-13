@@ -20,7 +20,7 @@ interface Particle {
  */
 export function NeuralCanvas({
   variant = 'light',
-  className = '',
+  className = 'absolute inset-0 h-full w-full',
 }: {
   variant?: 'light' | 'dark'
   className?: string
@@ -52,23 +52,23 @@ export function NeuralCanvas({
       canvas!.height = height * dpr
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.min(90, Math.max(24, Math.round((width * height) / 14000)))
+      const count = Math.min(80, Math.max(20, Math.round((width * height) / 26000)))
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         baseX: 0,
         baseY: 0,
-        vx: (Math.random() - 0.5) * 0.16,
-        vy: (Math.random() - 0.5) * 0.16,
-        r: 1 + Math.random() * 1.8,
-        o: 0.45 + Math.random() * 0.4,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: (Math.random() - 0.5) * 0.14,
+        r: 0.9 + Math.random() * 1.5,
+        o: 0.3 + Math.random() * 0.35,
         phase: Math.random() * Math.PI * 2,
       })).map((p) => ({ ...p, baseX: p.x, baseY: p.y }))
     }
 
     function draw() {
       ctx!.clearRect(0, 0, width, height)
-      const linkDist = 140
+      const linkDist = 125
 
       t += 0.006
       for (const p of particles) {
@@ -104,7 +104,7 @@ export function NeuralCanvas({
           const q = particles[j]
           const dist = Math.hypot(p.x - q.x, p.y - q.y)
           if (dist < linkDist) {
-            ctx!.strokeStyle = `rgba(${rgb}, ${0.22 * (1 - dist / linkDist)})`
+            ctx!.strokeStyle = `rgba(${rgb}, ${0.14 * (1 - dist / linkDist)})`
             ctx!.lineWidth = 1
             ctx!.beginPath()
             ctx!.moveTo(p.x, p.y)
@@ -170,7 +170,7 @@ export function NeuralCanvas({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      className={`pointer-events-none ${className}`}
     />
   )
 }
