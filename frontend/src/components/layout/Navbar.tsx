@@ -18,9 +18,9 @@ export function Navbar() {
   }, [location.pathname])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy-800/10 bg-bone-100/90 shadow-[0_1px_0_rgb(10_13_22_/_0.04),0_8px_24px_-16px_rgb(10_13_22_/_0.2)] backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 shadow-[0_1px_0_rgb(0_0_0_/_0.2),0_8px_24px_-16px_rgb(0_0_0_/_0.5)] backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <NavLink to="/" className="group flex items-center gap-2 font-display text-lg text-navy-900">
+        <NavLink to="/" className="group flex items-center gap-2 font-display text-lg text-bone-100">
           <img
             src={logo}
             alt=""
@@ -35,8 +35,8 @@ export function Navbar() {
               <NavLink
                 to={link.to}
                 className={({ isActive }) =>
-                  `relative py-1 transition-colors duration-200 ease-[var(--ease-soft)] after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 after:ease-[var(--ease-soft)] hover:text-gold-600 hover:after:w-full ${
-                    isActive ? 'text-gold-600 after:w-full' : 'text-navy-900/80 after:w-0'
+                  `relative py-1 transition-colors duration-200 ease-[var(--ease-soft)] after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-gold-400 after:transition-all after:duration-300 after:ease-[var(--ease-soft)] hover:text-gold-400 hover:after:w-full ${
+                    isActive ? 'text-gold-400 after:w-full' : 'text-bone-100/80 after:w-0'
                   }`
                 }
               >
@@ -51,7 +51,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          className="flex h-11 w-11 items-center justify-center text-navy-900 sm:hidden"
+          className="flex h-11 w-11 items-center justify-center text-bone-100 sm:hidden"
         >
           {open ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6">
@@ -66,14 +66,14 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col border-t border-navy-800/10 bg-bone-100 px-4 py-2 text-sm font-medium sm:hidden">
+        <ul className="flex flex-col border-t border-white/10 bg-navy-900 px-4 py-2 text-sm font-medium sm:hidden">
           {links.map((link) => (
             <li key={link.to}>
               <NavLink
                 to={link.to}
                 className={({ isActive }) =>
                   `block rounded-lg px-3 py-3 transition-colors duration-200 ease-[var(--ease-soft)] ${
-                    isActive ? 'text-gold-600' : 'text-navy-900/80 hover:bg-navy-900/5'
+                    isActive ? 'text-gold-400' : 'text-bone-100/80 hover:bg-white/5'
                   }`
                 }
               >

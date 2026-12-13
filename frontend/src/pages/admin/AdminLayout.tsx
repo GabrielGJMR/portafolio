@@ -22,7 +22,9 @@ export function AdminLayout() {
       <header className="sticky top-0 z-40 border-b border-navy-800/10 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
-            <img src={logo} alt="" className="h-8 w-auto" />
+            <span className="flex items-center rounded-lg bg-navy-900 px-2 py-1.5">
+              <img src={logo} alt="" className="h-6 w-auto" />
+            </span>
             <span className="font-display text-base text-navy-900">Panel admin</span>
           </div>
           <div className="flex items-center gap-3 text-sm">
