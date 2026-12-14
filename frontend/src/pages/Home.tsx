@@ -94,8 +94,9 @@ export function Home() {
         <a
           href="#cotizacion"
           aria-label="Ir a la sección para pedir una cotización"
-          className="absolute bottom-6 left-1/2 flex h-10 w-10 -translate-x-1/2 animate-[fade-in_0.6s_ease-out_0.4s_backwards] items-center justify-center rounded-full border border-white/15 text-bone-100/60 transition-all duration-200 ease-[var(--ease-soft)] hover:border-gold-500 hover:text-gold-400"
+          className="absolute bottom-8 left-1/2 flex -translate-x-1/2 animate-[fade-in_0.6s_ease-out_0.4s_backwards] flex-col items-center gap-2 text-bone-100/40 transition-colors duration-200 ease-[var(--ease-soft)] hover:text-gold-400"
         >
+          <span aria-hidden className="h-8 w-px bg-current" />
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -103,9 +104,9 @@ export function Home() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-5 w-5 animate-bounce"
+            className="h-4 w-4 animate-bounce"
           >
-            <path d="M12 5v14M5 12l7 7 7-7" />
+            <path d="M5 9l7 7 7-7" />
           </svg>
         </a>
       </section>
