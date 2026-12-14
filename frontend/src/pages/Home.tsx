@@ -54,7 +54,7 @@ export function Home() {
       <section className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_75%_at_50%_-15%,rgb(0_80_248_/_0.18),transparent)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_15%,rgb(0_80_248_/_0.22),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]"
         />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-20 text-center sm:pb-28 sm:pt-32">
           <p className="animate-[fade-in_0.5s_ease-out_backwards] text-sm font-medium uppercase tracking-[0.25em] text-bone-100/50">
