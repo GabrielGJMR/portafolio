@@ -91,6 +91,23 @@ export function Home() {
             <SocialLinks config={config} variant="light" />
           </div>
         </div>
+        <a
+          href="#cotizacion"
+          aria-label="Ir a la sección para pedir una cotización"
+          className="absolute bottom-6 left-1/2 flex h-10 w-10 -translate-x-1/2 animate-[fade-in_0.6s_ease-out_0.4s_backwards] items-center justify-center rounded-full border border-white/15 text-bone-100/60 transition-all duration-200 ease-[var(--ease-soft)] hover:border-gold-500 hover:text-gold-400"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5 animate-bounce"
+          >
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </a>
       </section>
 
       {/* Quién soy + datos rápidos */}
@@ -191,7 +208,10 @@ export function Home() {
 
       {/* CTA cotización */}
       <Reveal className="flex flex-1 flex-col">
-        <section className="relative flex flex-1 items-center overflow-hidden bg-navy-950/60 py-20 text-bone-100 sm:py-28">
+        <section
+          id="cotizacion"
+          className="relative flex flex-1 scroll-mt-20 items-center overflow-hidden bg-navy-950/60 py-20 text-bone-100 sm:py-28"
+        >
           <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-4 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
             <div className="text-center lg:text-left">
               <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400 lg:justify-start">
