@@ -92,19 +92,19 @@ export function Home() {
           </div>
           <a
             href="#cotizacion"
-            className="mt-10 flex animate-[fade-in_0.6s_ease-out_0.4s_backwards] items-center gap-2 rounded-full border border-white/15 py-2 pl-5 pr-3 text-xs font-semibold uppercase tracking-[0.1em] text-bone-100/60 transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:border-gold-500 hover:bg-gold-500/10 hover:text-gold-400"
+            aria-label="Ir a la sección para pedir una cotización"
+            className="mt-8 flex animate-[fade-in_0.6s_ease-out_0.4s_backwards] text-bone-100/40 transition-colors duration-200 ease-[var(--ease-soft)] hover:text-gold-400 sm:mt-10"
           >
-            Pedí tu cotización
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-3.5 w-3.5"
+              className="h-6 w-6 animate-bounce sm:h-7 sm:w-7"
             >
-              <path d="M12 5v14M5 12l7 7 7-7" />
+              <path d="M12 4v16M6 14l6 6 6-6" />
             </svg>
           </a>
         </div>
