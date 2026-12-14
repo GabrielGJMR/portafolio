@@ -26,7 +26,7 @@ export function Navbar() {
             alt=""
             className="h-9 w-auto transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-6 group-hover:scale-110"
           />
-          <span>Gabriel Murillo</span>
+          <span>GMStudioCR</span>
         </NavLink>
 
         <ul className="hidden items-center gap-6 text-sm font-medium sm:flex">
