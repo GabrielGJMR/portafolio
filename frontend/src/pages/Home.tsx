@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ProjectCard } from '../components/project/ProjectCard'
 import { Reveal } from '../components/ui/Reveal'
@@ -15,9 +15,16 @@ const FACTS = [
   { label: 'Disponibilidad', value: 'Proyectos freelance' },
 ]
 
+type QuoteStatus = 'idle' | 'sending' | 'sent' | 'error'
+
 export function Home() {
   const [config, setConfig] = useState<SiteConfig | null>(null)
   const [projects, setProjects] = useState<ProjectPublic[]>([])
+
+  const [quoteStatus, setQuoteStatus] = useState<QuoteStatus>('idle')
+  const [quoteName, setQuoteName] = useState('')
+  const [quoteEmail, setQuoteEmail] = useState('')
+  const [quoteMessage, setQuoteMessage] = useState('')
 
   useEffect(() => {
     api.getSiteConfig().then(setConfig).catch(() => setConfig(null))
@@ -26,6 +33,20 @@ export function Home() {
       .then((all) => setProjects(all.slice(0, 3)))
       .catch(() => setProjects([]))
   }, [])
+
+  async function handleQuoteSubmit(e: FormEvent) {
+    e.preventDefault()
+    setQuoteStatus('sending')
+    try {
+      await api.sendContact({ name: quoteName, email: quoteEmail, message: quoteMessage })
+      setQuoteStatus('sent')
+      setQuoteName('')
+      setQuoteEmail('')
+      setQuoteMessage('')
+    } catch {
+      setQuoteStatus('error')
+    }
+  }
 
   return (
     <div className="flex min-h-full flex-col">
@@ -168,22 +189,88 @@ export function Home() {
         )}
       </section>
 
-      {/* CTA contacto */}
+      {/* CTA cotización */}
       <Reveal className="flex flex-1 flex-col">
-        <section className="relative flex flex-1 items-center justify-center overflow-hidden bg-navy-950/60 py-20 text-center text-bone-100 sm:py-28">
-          <div className="relative mx-auto max-w-2xl px-4">
-            <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-              ¿Tenés un proyecto en mente?
-            </h2>
-            <p className="mt-3 text-bone-100/75">
-              Trabajo como freelance con disponibilidad para proyectos web nuevos.
-            </p>
-            <Link
-              to="/contacto"
-              className="mt-7 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(0_80_248_/_0.6)]"
-            >
-              Escribime
-            </Link>
+        <section className="relative flex flex-1 items-center overflow-hidden bg-navy-950/60 py-20 text-bone-100 sm:py-28">
+          <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-4 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+            <div className="text-center lg:text-left">
+              <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400 lg:justify-start">
+                <span aria-hidden className="h-px w-6 bg-gold-500" />
+                Cotización gratis
+              </p>
+              <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">
+                ¿Tenés una idea de proyecto?
+              </h2>
+              <p className="mt-4 text-bone-100/75">
+                Contame qué necesitás, sin compromiso: un sitio, una app, algo a medida. Te
+                respondo con una cotización lo antes posible.
+              </p>
+            </div>
+
+            {quoteStatus === 'sent' ? (
+              <div className="rounded-[var(--radius-card)] border border-white/10 bg-navy-800 p-8 text-center shadow-[var(--shadow-card)]">
+                <h3 className="font-display text-xl text-bone-100">¡Listo, gracias!</h3>
+                <p className="mt-2 text-bone-100/75">
+                  Tu idea llegó correctamente. Te voy a escribir pronto con la cotización.
+                </p>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleQuoteSubmit}
+                className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-white/10 bg-navy-800 p-6 text-left shadow-[var(--shadow-card)] sm:p-8"
+              >
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
+                    Nombre
+                    <input
+                      required
+                      value={quoteName}
+                      onChange={(e) => setQuoteName(e.target.value)}
+                      className="rounded-lg border border-white/15 bg-navy-900/60 px-4 py-2.5 text-bone-100 outline-none transition-all focus:border-gold-500 focus:bg-navy-900"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
+                    Correo
+                    <input
+                      required
+                      type="email"
+                      value={quoteEmail}
+                      onChange={(e) => setQuoteEmail(e.target.value)}
+                      className="rounded-lg border border-white/15 bg-navy-900/60 px-4 py-2.5 text-bone-100 outline-none transition-all focus:border-gold-500 focus:bg-navy-900"
+                    />
+                  </label>
+                </div>
+                <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
+                  Contame tu idea
+                  <textarea
+                    required
+                    rows={4}
+                    value={quoteMessage}
+                    onChange={(e) => setQuoteMessage(e.target.value)}
+                    placeholder="Quiero una página para mi negocio, un sistema para…"
+                    className="resize-none rounded-lg border border-white/15 bg-navy-900/60 px-4 py-2.5 text-bone-100 outline-none transition-all focus:border-gold-500 focus:bg-navy-900"
+                  />
+                </label>
+
+                {quoteStatus === 'error' && (
+                  <p className="text-sm text-red-400">No se pudo enviar. Intenta de nuevo.</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={quoteStatus === 'sending'}
+                  className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgb(0_80_248_/_0.6)] disabled:pointer-events-none disabled:opacity-60"
+                >
+                  {quoteStatus === 'sending' && (
+                    <span
+                      aria-hidden
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    />
+                  )}
+                  {quoteStatus === 'sending' ? 'Enviando…' : 'Pedir cotización'}
+                </button>
+              </form>
+            )}
           </div>
         </section>
       </Reveal>
