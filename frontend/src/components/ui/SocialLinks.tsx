@@ -16,13 +16,43 @@ export function SocialLinks({
   className = '',
 }: {
   config: SiteConfig | null
-  variant?: 'dark' | 'light'
+  variant?: 'dark' | 'light' | 'footer'
   className?: string
 }) {
   if (!config) return null
 
-  const githubIcon = variant === 'light' ? githubIconLight : githubIconDark
-  const whatsappIcon = variant === 'light' ? whatsappIconLight : whatsappIconDark
+  const githubIcon = variant === 'dark' ? githubIconDark : githubIconLight
+  const whatsappIcon = variant === 'dark' ? whatsappIconDark : whatsappIconLight
+
+  if (variant === 'footer') {
+    const items = [
+      config.github_url && { href: config.github_url, label: 'GitHub', icon: githubIcon },
+      config.contact_phone && {
+        href: whatsappLink(config.contact_phone),
+        label: 'WhatsApp',
+        icon: whatsappIcon,
+      },
+      config.instagram_url && { href: config.instagram_url, label: 'Instagram', icon: instagramIcon },
+    ].filter((item): item is { href: string; label: string; icon: string } => Boolean(item))
+
+    return (
+      <div className={`flex items-center gap-1 ${className}`}>
+        {items.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={item.label}
+            className="flex h-9 w-9 items-center justify-center rounded-full opacity-60 transition-all duration-200 ease-[var(--ease-soft)] hover:bg-white/5 hover:opacity-100"
+          >
+            <img src={item.icon} alt="" aria-hidden="true" className="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    )
+  }
+
   const ringClass =
     variant === 'light'
       ? 'border-bone-100/25 hover:border-gold-500'

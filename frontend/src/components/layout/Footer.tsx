@@ -26,7 +26,7 @@ export function Footer() {
           </div>
         </div>
 
-        <SocialLinks config={config} variant="light" />
+        <SocialLinks config={config} variant="footer" />
 
         <p className="text-xs text-bone-100/70">
           © {new Date().getFullYear()} Gabriel Murillo. Todos los derechos reservados.
