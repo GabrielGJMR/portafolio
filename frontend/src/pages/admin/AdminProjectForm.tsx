@@ -2,8 +2,15 @@ import { type FormEvent, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ImageUploader } from '../../components/admin/ImageUploader'
 import { Loader } from '../../components/ui/Loader'
+import { Select } from '../../components/ui/Select'
 import { ApiError, adminApi, type ProjectPayload } from '../../lib/adminApi'
 import type { ProjectStatus } from '../../lib/types'
+
+const STATUS_OPTIONS = [
+  { value: 'planeado', label: 'Planeado' },
+  { value: 'en_desarrollo', label: 'En desarrollo' },
+  { value: 'terminado', label: 'Terminado' },
+]
 
 const EMPTY: ProjectPayload = {
   title: '',
@@ -136,21 +143,11 @@ export function AdminProjectForm() {
         <div className="grid grid-cols-2 gap-4">
           <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
             Estado
-            <select
+            <Select
               value={form.status}
-              onChange={(e) => setForm({ ...form, status: e.target.value as ProjectStatus })}
-              className={inputClass}
-            >
-              <option value="planeado" className="bg-navy-800 text-bone-100">
-                Planeado
-              </option>
-              <option value="en_desarrollo" className="bg-navy-800 text-bone-100">
-                En desarrollo
-              </option>
-              <option value="terminado" className="bg-navy-800 text-bone-100">
-                Terminado
-              </option>
-            </select>
+              onChange={(value) => setForm({ ...form, status: value as ProjectStatus })}
+              options={STATUS_OPTIONS}
+            />
           </label>
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
