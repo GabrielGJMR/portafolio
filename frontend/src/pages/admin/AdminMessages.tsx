@@ -29,30 +29,30 @@ export function AdminMessages() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl tracking-tight text-navy-900">Mensajes de contacto</h1>
+      <h1 className="font-display text-2xl tracking-tight text-bone-100">Mensajes de contacto</h1>
 
-      {messages === null && <p className="mt-6 text-sm text-navy-800/70">Cargando…</p>}
+      {messages === null && <p className="mt-6 text-sm text-bone-100/60">Cargando…</p>}
       {messages?.length === 0 && (
-        <p className="mt-6 text-sm text-navy-800/70">Todavía no has recibido mensajes.</p>
+        <p className="mt-6 text-sm text-bone-100/60">Todavía no has recibido mensajes.</p>
       )}
 
       <ul className="mt-6 flex flex-col gap-3">
         {messages?.map((message) => (
           <li
             key={message.id}
-            className={`rounded-[var(--radius-card)] border p-4 ${
-              message.is_read ? 'border-navy-800/10 bg-white' : 'border-gold-500/40 bg-gold-500/5'
+            className={`rounded-[var(--radius-card)] border p-4 shadow-[var(--shadow-soft)] ${
+              message.is_read ? 'border-white/10 bg-navy-800' : 'border-gold-500/40 bg-gold-500/10'
             }`}
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="font-medium text-navy-900">
+                <p className="font-medium text-bone-100">
                   {message.name}{' '}
-                  <a href={`mailto:${message.email}`} className="font-normal text-navy-800/70">
+                  <a href={`mailto:${message.email}`} className="font-normal text-bone-100/60 hover:text-gold-400">
                     ({message.email})
                   </a>
                 </p>
-                <time className="text-xs text-navy-800/70">
+                <time className="text-xs text-bone-100/60">
                   {dateFormatter.format(new Date(message.created_at))}
                 </time>
               </div>
@@ -61,7 +61,7 @@ export function AdminMessages() {
                   <button
                     type="button"
                     onClick={() => handleMarkRead(message.id)}
-                    className="rounded-full border border-navy-800/20 px-3 py-1 text-navy-900 hover:border-gold-500"
+                    className="rounded-full border border-white/15 px-3 py-1 text-bone-100 hover:border-gold-500"
                   >
                     Marcar leído
                   </button>
@@ -69,13 +69,13 @@ export function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => handleDelete(message.id)}
-                  className="rounded-full border border-red-200 px-3 py-1 text-red-600 hover:border-red-400"
+                  className="rounded-full border border-red-400/30 px-3 py-1 text-red-400 hover:border-red-400"
                 >
                   Eliminar
                 </button>
               </div>
             </div>
-            <p className="mt-3 whitespace-pre-line text-navy-800/85">{message.message}</p>
+            <p className="mt-3 whitespace-pre-line text-bone-100/80">{message.message}</p>
           </li>
         ))}
       </ul>

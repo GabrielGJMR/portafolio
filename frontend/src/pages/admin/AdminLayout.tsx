@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import logo from '../../assets/logo.png'
+import { NeuralCanvas } from '../../components/ui/NeuralCanvas'
 import { useAdminAuth } from '../../lib/AdminAuthContext'
 
 const LINKS = [
@@ -18,46 +19,50 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="min-h-dvh bg-bone-100 text-navy-900">
-      <header className="sticky top-0 z-40 border-b border-navy-800/10 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="flex items-center rounded-lg bg-navy-900 px-2 py-1.5">
-              <img src={logo} alt="" className="h-6 w-auto" />
-            </span>
-            <span className="font-display text-base text-navy-900">Panel admin</span>
-          </div>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="hidden text-navy-800/70 sm:inline">{username}</span>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="rounded-full border border-navy-800/20 px-4 py-1.5 font-medium text-navy-900 transition-colors hover:border-gold-500"
-            >
-              Cerrar sesión
-            </button>
-          </div>
-        </div>
-        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
-          {LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) =>
-                `whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-navy-900 text-bone-100' : 'text-navy-800/70 hover:bg-navy-900/5'
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
+    <div className="relative min-h-dvh bg-navy-900 text-bone-100">
+      <NeuralCanvas variant="dark" className="fixed inset-0 z-0 h-full w-full" />
 
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
-        <Outlet />
-      </main>
+      <div className="relative z-10">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/70 shadow-[0_1px_0_rgb(0_0_0_/_0.2),0_8px_24px_-16px_rgb(0_0_0_/_0.5)] backdrop-blur-md">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+            <div className="flex items-center gap-2">
+              <span className="flex items-center rounded-lg bg-navy-950 px-2 py-1.5">
+                <img src={logo} alt="" className="h-6 w-auto" />
+              </span>
+              <span className="font-display text-base text-bone-100">Panel admin</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
+              <span className="hidden text-bone-100/60 sm:inline">{username}</span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-full border border-white/15 px-4 py-1.5 font-medium text-bone-100 transition-colors hover:border-gold-500"
+              >
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
+          <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
+            {LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    isActive ? 'bg-gold-500 text-white' : 'text-bone-100/70 hover:bg-white/5'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+        </header>
+
+        <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
+          <Outlet />
+        </main>
+      </div>
     </div>
   )
 }

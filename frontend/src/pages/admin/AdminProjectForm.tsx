@@ -76,74 +76,83 @@ export function AdminProjectForm() {
     }
   }
 
-  if (loading) return <p className="text-sm text-navy-800/70">Cargando…</p>
+  if (loading) return <p className="text-sm text-bone-100/60">Cargando…</p>
+
+  const inputClass =
+    'rounded-lg border border-white/15 bg-navy-800 px-4 py-2.5 text-bone-100 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]'
 
   return (
     <div className="max-w-2xl">
-      <Link to="/admin/projects" className="text-sm font-semibold text-gold-600 hover:text-gold-700">
+      <Link to="/admin/projects" className="text-sm font-semibold text-gold-400 hover:text-white">
         ← Volver a proyectos
       </Link>
-      <h1 className="mt-3 font-display text-2xl tracking-tight text-navy-900">
+      <h1 className="mt-3 font-display text-2xl tracking-tight text-bone-100">
         {isEditing ? 'Editar proyecto' : 'Nuevo proyecto'}
       </h1>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Título
           <input
             required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={inputClass}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Resumen corto
           <input
             required
             maxLength={300}
             value={form.summary}
             onChange={(e) => setForm({ ...form, summary: e.target.value })}
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={inputClass}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Descripción larga
           <textarea
             rows={5}
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="resize-none rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={`resize-none ${inputClass}`}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Tecnologías (separadas por coma)
           <input
             value={techInput}
             onChange={(e) => setTechInput(e.target.value)}
             placeholder="React, FastAPI, PostgreSQL"
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={inputClass}
           />
         </label>
 
         <div className="grid grid-cols-2 gap-4">
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
             Estado
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value as ProjectStatus })}
-              className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+              className={inputClass}
             >
-              <option value="planeado">Planeado</option>
-              <option value="en_desarrollo">En desarrollo</option>
-              <option value="terminado">Terminado</option>
+              <option value="planeado" className="bg-navy-800 text-bone-100">
+                Planeado
+              </option>
+              <option value="en_desarrollo" className="bg-navy-800 text-bone-100">
+                En desarrollo
+              </option>
+              <option value="terminado" className="bg-navy-800 text-bone-100">
+                Terminado
+              </option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
             Progreso ({form.progress}%)
             <input
               type="range"
@@ -151,28 +160,28 @@ export function AdminProjectForm() {
               max={100}
               value={form.progress}
               onChange={(e) => setForm({ ...form, progress: Number(e.target.value) })}
-              className="mt-3"
+              className="mt-3 accent-gold-500"
             />
           </label>
         </div>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           URL de GitHub (opcional)
           <input
             type="url"
             value={form.github_url ?? ''}
             onChange={(e) => setForm({ ...form, github_url: e.target.value || null })}
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={inputClass}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           URL de demo (opcional)
           <input
             type="url"
             value={form.demo_url ?? ''}
             onChange={(e) => setForm({ ...form, demo_url: e.target.value || null })}
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={inputClass}
           />
         </label>
 
@@ -182,12 +191,12 @@ export function AdminProjectForm() {
           onChange={(cover_image_id) => setForm({ ...form, cover_image_id })}
         />
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-400">{error}</p>}
 
         <button
           type="submit"
           disabled={saving}
-          className="mt-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-bone-100 disabled:opacity-60"
+          className="mt-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(0_80_248_/_0.5)] transition-all duration-200 ease-[var(--ease-soft)] hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60"
         >
           {saving ? 'Guardando…' : 'Guardar proyecto'}
         </button>

@@ -61,38 +61,41 @@ export function AdminProjectUpdates() {
     load()
   }
 
+  const inputClass =
+    'rounded-lg border border-white/15 bg-navy-900/60 px-4 py-2.5 text-bone-100 outline-none transition-all focus:border-gold-500 focus:bg-navy-900'
+
   return (
     <div className="max-w-2xl">
-      <Link to="/admin/projects" className="text-sm font-semibold text-gold-600 hover:text-gold-700">
+      <Link to="/admin/projects" className="text-sm font-semibold text-gold-400 hover:text-white">
         ← Volver a proyectos
       </Link>
-      <h1 className="mt-3 font-display text-2xl tracking-tight text-navy-900">Bitácora de avances</h1>
+      <h1 className="mt-3 font-display text-2xl tracking-tight text-bone-100">Bitácora de avances</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 flex flex-col gap-4 rounded-[var(--radius-card)] border border-navy-800/10 bg-white p-5"
+        className="mt-6 flex flex-col gap-4 rounded-[var(--radius-card)] border border-white/10 bg-navy-800 p-5 shadow-[var(--shadow-soft)]"
       >
-        <p className="text-sm font-semibold text-navy-900">
+        <p className="text-sm font-semibold text-bone-100">
           {editingId ? 'Editar entrada' : 'Nueva entrada'}
         </p>
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Fecha
           <input
             required
             type="date"
             value={entryDate}
             onChange={(e) => setEntryDate(e.target.value)}
-            className="rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={`${inputClass} [color-scheme:dark]`}
           />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-900">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-bone-100">
           Texto
           <textarea
             required
             rows={3}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="resize-none rounded-lg border border-navy-800/20 px-4 py-2.5 outline-none focus:border-gold-500"
+            className={`resize-none ${inputClass}`}
           />
         </label>
         <ImageUploader label="Imagen (opcional)" imageId={imageId} onChange={setImageId} />
@@ -101,7 +104,7 @@ export function AdminProjectUpdates() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-bone-100 disabled:opacity-60"
+            className="rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {saving ? 'Guardando…' : editingId ? 'Guardar cambios' : 'Agregar entrada'}
           </button>
@@ -109,7 +112,7 @@ export function AdminProjectUpdates() {
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-full border border-navy-800/20 px-5 py-2.5 text-sm font-medium text-navy-900"
+              className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-bone-100 hover:border-gold-500"
             >
               Cancelar
             </button>
@@ -119,13 +122,13 @@ export function AdminProjectUpdates() {
 
       <ul className="mt-8 flex flex-col gap-4">
         {updates?.map((entry) => (
-          <li key={entry.id} className="rounded-[var(--radius-card)] border border-navy-800/10 bg-white p-4">
+          <li key={entry.id} className="rounded-[var(--radius-card)] border border-white/10 bg-navy-800 p-4 shadow-[var(--shadow-soft)]">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <time className="text-xs font-semibold uppercase tracking-wide text-navy-800/70">
+                <time className="text-xs font-semibold uppercase tracking-wide text-gold-400">
                   {entry.entry_date}
                 </time>
-                <p className="mt-1 whitespace-pre-line text-navy-800/85">{entry.text}</p>
+                <p className="mt-1 whitespace-pre-line text-bone-100/80">{entry.text}</p>
                 {entry.image_id && (
                   <img
                     src={imageUrl(entry.image_id)!}
@@ -138,14 +141,14 @@ export function AdminProjectUpdates() {
                 <button
                   type="button"
                   onClick={() => startEdit(entry)}
-                  className="rounded-full border border-navy-800/20 px-3 py-1 text-navy-900 hover:border-gold-500"
+                  className="rounded-full border border-white/15 px-3 py-1 text-bone-100 hover:border-gold-500"
                 >
                   Editar
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(entry.id)}
-                  className="rounded-full border border-red-200 px-3 py-1 text-red-600 hover:border-red-400"
+                  className="rounded-full border border-red-400/30 px-3 py-1 text-red-400 hover:border-red-400"
                 >
                   Eliminar
                 </button>
@@ -154,7 +157,7 @@ export function AdminProjectUpdates() {
           </li>
         ))}
         {updates?.length === 0 && (
-          <p className="text-sm text-navy-800/70">Todavía no hay entradas en la bitácora.</p>
+          <p className="text-sm text-bone-100/60">Todavía no hay entradas en la bitácora.</p>
         )}
       </ul>
     </div>
