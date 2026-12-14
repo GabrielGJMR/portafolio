@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ImageUploader } from '../../components/admin/ImageUploader'
+import { Loader } from '../../components/ui/Loader'
 import { ApiError, adminApi, type ProjectPayload } from '../../lib/adminApi'
 import type { ProjectStatus } from '../../lib/types'
 
@@ -76,7 +77,7 @@ export function AdminProjectForm() {
     }
   }
 
-  if (loading) return <p className="text-sm text-bone-100/60">Cargando…</p>
+  if (loading) return <Loader fullPage />
 
   const inputClass =
     'rounded-lg border border-white/15 bg-navy-800 px-4 py-2.5 text-bone-100 shadow-[var(--shadow-soft)] outline-none transition-all focus:border-gold-500 focus:shadow-[var(--shadow-card)]'

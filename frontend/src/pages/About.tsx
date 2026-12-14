@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import type { SiteConfig } from '../lib/types'
+import { Loader } from '../components/ui/Loader'
 import { SocialLinks } from '../components/ui/SocialLinks'
 import { StateMessage } from '../components/ui/StateMessage'
 import { TechChip } from '../components/ui/TechChip'
@@ -16,7 +17,7 @@ export function About() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <StateMessage>Cargando…</StateMessage>
+  if (loading) return <Loader fullPage />
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-16 sm:py-20">

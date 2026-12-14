@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Loader } from '../components/ui/Loader'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { StateMessage } from '../components/ui/StateMessage'
 import { StatusBadge } from '../components/ui/StatusBadge'
@@ -42,7 +43,7 @@ export function ProjectDetail() {
     )
   }
 
-  if (!project) return <StateMessage>Cargando…</StateMessage>
+  if (!project) return <Loader fullPage />
 
   const cover = imageUrl(project.cover_image_id)
 

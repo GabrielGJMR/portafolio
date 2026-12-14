@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Loader } from '../../components/ui/Loader'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { adminApi } from '../../lib/adminApi'
 import type { ProjectAdmin } from '../../lib/types'
@@ -52,7 +53,7 @@ export function AdminProjects() {
       </div>
 
       {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
-      {!error && projects === null && <p className="mt-6 text-sm text-bone-100/60">Cargando…</p>}
+      {!error && projects === null && <Loader fullPage />}
       {!error && projects !== null && projects.length === 0 && (
         <p className="mt-6 text-sm text-bone-100/60">Todavía no tienes proyectos. Crea el primero.</p>
       )}

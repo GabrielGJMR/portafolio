@@ -1,11 +1,12 @@
 import { Navigate, Outlet } from 'react-router-dom'
+import { Loader } from '../../components/ui/Loader'
 import { useAdminAuth } from '../../lib/AdminAuthContext'
 
 export function RequireAdmin() {
   const { status } = useAdminAuth()
 
   if (status === 'checking') {
-    return <p className="py-20 text-center text-sm text-bone-100/70">Verificando sesión…</p>
+    return <Loader fullPage label="Verificando sesión…" />
   }
 
   if (status === 'anonymous') {

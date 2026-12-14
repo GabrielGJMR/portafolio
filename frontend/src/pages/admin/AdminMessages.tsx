@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Loader } from '../../components/ui/Loader'
 import { adminApi } from '../../lib/adminApi'
 import type { ContactMessage } from '../../lib/types'
 
@@ -31,7 +32,7 @@ export function AdminMessages() {
     <div>
       <h1 className="font-display text-2xl tracking-tight text-bone-100">Mensajes de contacto</h1>
 
-      {messages === null && <p className="mt-6 text-sm text-bone-100/60">Cargando…</p>}
+      {messages === null && <Loader fullPage />}
       {messages?.length === 0 && (
         <p className="mt-6 text-sm text-bone-100/60">Todavía no has recibido mensajes.</p>
       )}
