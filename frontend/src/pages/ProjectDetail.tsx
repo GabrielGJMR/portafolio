@@ -55,22 +55,22 @@ export function ProjectDetail() {
       </Link>
 
       {cover && (
-        <div className="relative mt-6">
-          <img
-            src={cover}
-            alt={project.title}
-            className="aspect-video w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
-          />
-          {logo && (
-            <span className="absolute bottom-3 left-3 flex h-14 w-14 items-center justify-center rounded-xl bg-bone-100 p-2 shadow-[var(--shadow-card)]">
-              <img src={logo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
-            </span>
-          )}
-        </div>
+        <img
+          src={cover}
+          alt={project.title}
+          className="mt-6 aspect-video w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
+        />
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl text-bone-100">{project.title}</h1>
+        <div className="flex items-center gap-3">
+          {logo && (
+            <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-lg bg-bone-100 px-1.5 shadow-[var(--shadow-soft)]">
+              <img src={logo} alt="" aria-hidden="true" className="h-7 max-w-full object-contain" />
+            </span>
+          )}
+          <h1 className="font-display text-3xl text-bone-100">{project.title}</h1>
+        </div>
         <StatusBadge status={project.status} />
       </div>
 

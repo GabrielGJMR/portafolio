@@ -60,17 +60,14 @@ export function ProjectCard({
         </span>
       </Link>
 
-      {logo && (
-        <div className="relative z-10 -mt-7 ml-5 w-fit">
-          <span className="inline-flex h-12 min-w-12 items-center justify-center rounded-2xl bg-bone-100 px-2.5 shadow-[var(--shadow-lift)] ring-4 ring-navy-800 transition-transform duration-300 ease-[var(--ease-soft)] group-hover:-translate-y-0.5">
-            <img src={logo} alt="" aria-hidden="true" className="h-7 w-auto max-w-[6.5rem] object-contain" />
-          </span>
-        </div>
-      )}
-
-      <div className={`flex flex-1 flex-col justify-between gap-3 p-5 ${logo ? 'pt-3' : ''}`}>
+      <div className="flex flex-1 flex-col justify-between gap-3 p-5">
         <div className="flex flex-col gap-3">
-          <Link to={`/proyectos/${project.id}`} className="w-fit">
+          <Link to={`/proyectos/${project.id}`} className="flex w-fit items-center gap-3">
+            {logo && (
+              <span className="flex h-10 w-11 shrink-0 items-center justify-center rounded-lg bg-bone-100 px-1 shadow-[var(--shadow-soft)]">
+                <img src={logo} alt="" aria-hidden="true" className="h-6 max-w-full object-contain" />
+              </span>
+            )}
             <h3
               className={`font-display text-bone-100 transition-colors duration-200 group-hover:text-gold-400 ${featured ? 'text-2xl' : 'text-lg'}`}
             >
@@ -103,7 +100,7 @@ export function ProjectCard({
             to={`/proyectos/${project.id}`}
             className="inline-flex items-center gap-1 text-sm font-semibold text-gold-400 transition-colors hover:text-white"
           >
-            Ver bitácora
+            Ver proyecto
             <span
               aria-hidden
               className="transition-transform duration-200 ease-[var(--ease-soft)] group-hover:translate-x-1"
