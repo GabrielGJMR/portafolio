@@ -13,7 +13,15 @@ const PROGRESS_TONE: Record<ProjectStatus, 'gold' | 'success' | 'muted'> = {
 
 const MAX_VISIBLE_TECH = 4
 
-export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; index?: number }) {
+export function ProjectCard({
+  project,
+  index = 0,
+  featured = false,
+}: {
+  project: ProjectPublic
+  index?: number
+  featured?: boolean
+}) {
   const cover = imageUrl(project.cover_image_id)
   const logo = imageUrl(project.logo_image_id)
   const visibleTech = project.technologies.slice(0, MAX_VISIBLE_TECH)
@@ -21,10 +29,13 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
 
   return (
     <article
-      className="group flex animate-[fade-in_0.5s_ease-out_backwards] flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-navy-800 shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:border-gold-500/30 hover:shadow-[var(--shadow-lift)]"
+      className="group flex h-full animate-[fade-in_0.5s_ease-out_backwards] flex-col rounded-[var(--radius-card)] border border-white/10 bg-navy-800 shadow-[var(--shadow-card)] transition-all duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:border-gold-500/30 hover:shadow-[var(--shadow-lift)]"
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
     >
-      <Link to={`/proyectos/${project.id}`} className="relative block aspect-video w-full overflow-hidden bg-white/5">
+      <Link
+        to={`/proyectos/${project.id}`}
+        className={`relative block w-full overflow-hidden rounded-t-[var(--radius-card)] bg-white/5 ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}
+      >
         {cover ? (
           <img
             src={cover}
@@ -47,21 +58,30 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
         <span className="absolute right-3 top-3">
           <StatusBadge status={project.status} />
         </span>
-        {logo && (
-          <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-lg bg-bone-100 p-1.5 shadow-[var(--shadow-card)]">
-            <img src={logo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
-          </span>
-        )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <Link to={`/proyectos/${project.id}`} className="w-fit">
-          <h3 className="font-display text-lg text-bone-100 transition-colors duration-200 group-hover:text-gold-400">
-            {project.title}
-          </h3>
-        </Link>
+      {logo && (
+        <div className="relative z-10 -mt-7 ml-5 w-fit">
+          <span className="inline-flex h-12 min-w-12 items-center justify-center rounded-2xl bg-bone-100 px-2.5 shadow-[var(--shadow-lift)] ring-4 ring-navy-800 transition-transform duration-300 ease-[var(--ease-soft)] group-hover:-translate-y-0.5">
+            <img src={logo} alt="" aria-hidden="true" className="h-7 w-auto max-w-[6.5rem] object-contain" />
+          </span>
+        </div>
+      )}
 
-        <p className="flex-1 text-sm leading-relaxed text-bone-100/70">{project.summary}</p>
+      <div className={`flex flex-1 flex-col justify-between gap-3 p-5 ${logo ? 'pt-3' : ''}`}>
+        <div className="flex flex-col gap-3">
+          <Link to={`/proyectos/${project.id}`} className="w-fit">
+            <h3
+              className={`font-display text-bone-100 transition-colors duration-200 group-hover:text-gold-400 ${featured ? 'text-2xl' : 'text-lg'}`}
+            >
+              {project.title}
+            </h3>
+          </Link>
+
+          <p className="text-sm leading-relaxed text-bone-100/70">
+            {featured ? project.description || project.summary : project.summary}
+          </p>
+        </div>
 
         {project.technologies.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
