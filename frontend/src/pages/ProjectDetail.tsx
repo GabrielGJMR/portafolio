@@ -58,7 +58,7 @@ export function ProjectDetail() {
         <img
           src={cover}
           alt={project.title}
-          className="mt-6 aspect-video w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
+          className="mt-6 aspect-video w-full rounded-[var(--radius-card)] object-cover object-top shadow-[var(--shadow-card)]"
         />
       )}
 
