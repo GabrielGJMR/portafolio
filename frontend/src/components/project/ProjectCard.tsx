@@ -62,8 +62,8 @@ export function ProjectCard({
         <div className="flex flex-col gap-3">
           <Link to={`/proyectos/${project.id}`} className="flex w-fit items-center gap-3">
             {logo && (
-              <span className="flex h-10 w-11 shrink-0 items-center justify-center rounded-lg bg-bone-100 px-1 shadow-[var(--shadow-soft)]">
-                <img src={logo} alt="" aria-hidden="true" className="h-6 max-w-full object-contain" />
+              <span className="flex h-10 w-fit shrink-0 items-center overflow-hidden rounded-lg bg-bone-100 shadow-[var(--shadow-soft)]">
+                <img src={logo} alt="" aria-hidden="true" className="h-full w-auto max-w-[5rem] object-contain" />
               </span>
             )}
             <h3 className="font-display text-lg text-bone-100 transition-colors duration-200 group-hover:text-gold-400">

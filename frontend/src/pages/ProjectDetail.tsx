@@ -65,8 +65,8 @@ export function ProjectDetail() {
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {logo && (
-            <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-lg bg-bone-100 px-1.5 shadow-[var(--shadow-soft)]">
-              <img src={logo} alt="" aria-hidden="true" className="h-7 max-w-full object-contain" />
+            <span className="flex h-12 w-fit shrink-0 items-center overflow-hidden rounded-lg bg-bone-100 shadow-[var(--shadow-soft)]">
+              <img src={logo} alt="" aria-hidden="true" className="h-full w-auto max-w-[5.5rem] object-contain" />
             </span>
           )}
           <h1 className="font-display text-3xl text-bone-100">{project.title}</h1>
