@@ -46,6 +46,7 @@ export function ProjectDetail() {
   if (!project) return <Loader fullPage />
 
   const cover = imageUrl(project.cover_image_id)
+  const logo = imageUrl(project.logo_image_id)
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:py-20">
@@ -54,11 +55,18 @@ export function ProjectDetail() {
       </Link>
 
       {cover && (
-        <img
-          src={cover}
-          alt={project.title}
-          className="mt-6 aspect-video w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
-        />
+        <div className="relative mt-6">
+          <img
+            src={cover}
+            alt={project.title}
+            className="aspect-video w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
+          />
+          {logo && (
+            <span className="absolute bottom-3 left-3 flex h-14 w-14 items-center justify-center rounded-xl bg-bone-100 p-2 shadow-[var(--shadow-card)]">
+              <img src={logo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+            </span>
+          )}
+        </div>
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

@@ -15,6 +15,7 @@ const MAX_VISIBLE_TECH = 4
 
 export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; index?: number }) {
   const cover = imageUrl(project.cover_image_id)
+  const logo = imageUrl(project.logo_image_id)
   const visibleTech = project.technologies.slice(0, MAX_VISIBLE_TECH)
   const extraTech = project.technologies.length - visibleTech.length
 
@@ -46,6 +47,11 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectPublic; in
         <span className="absolute right-3 top-3">
           <StatusBadge status={project.status} />
         </span>
+        {logo && (
+          <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-lg bg-bone-100 p-1.5 shadow-[var(--shadow-card)]">
+            <img src={logo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

@@ -59,6 +59,7 @@ export interface ProjectPayload {
   github_url: string | null
   demo_url: string | null
   cover_image_id: number | null
+  logo_image_id: number | null
 }
 
 export const adminApi = {

@@ -31,6 +31,7 @@ class ProjectPublic(BaseModel):
     github_url: str | None
     demo_url: str | None
     cover_image_id: int | None
+    logo_image_id: int | None
 
     model_config = {"from_attributes": True}
 
@@ -56,6 +57,7 @@ class ProjectCreate(BaseModel):
     github_url: str | None = None
     demo_url: str | None = None
     cover_image_id: int | None = None
+    logo_image_id: int | None = None
 
 
 class ProjectUpdatePayload(BaseModel):
@@ -68,6 +70,7 @@ class ProjectUpdatePayload(BaseModel):
     github_url: str | None = None
     demo_url: str | None = None
     cover_image_id: int | None = None
+    logo_image_id: int | None = None
     is_hidden: bool | None = None
 
 

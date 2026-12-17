@@ -22,6 +22,7 @@ const EMPTY: ProjectPayload = {
   github_url: null,
   demo_url: null,
   cover_image_id: null,
+  logo_image_id: null,
 }
 
 export function AdminProjectForm() {
@@ -52,6 +53,7 @@ export function AdminProjectForm() {
             github_url: project.github_url,
             demo_url: project.demo_url,
             cover_image_id: project.cover_image_id,
+            logo_image_id: project.logo_image_id,
           })
           setTechInput(project.technologies.join(', '))
         }
@@ -187,6 +189,12 @@ export function AdminProjectForm() {
           label="Imagen de portada"
           imageId={form.cover_image_id}
           onChange={(cover_image_id) => setForm({ ...form, cover_image_id })}
+        />
+
+        <ImageUploader
+          label="Logo del proyecto"
+          imageId={form.logo_image_id}
+          onChange={(logo_image_id) => setForm({ ...form, logo_image_id })}
         />
 
         {error && <p className="text-sm text-red-400">{error}</p>}

@@ -11,6 +11,7 @@ export interface ProjectPublic {
   github_url: string | null
   demo_url: string | null
   cover_image_id: number | null
+  logo_image_id: number | null
 }
 
 export interface ProjectUpdateOut {

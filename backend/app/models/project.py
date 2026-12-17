@@ -44,12 +44,16 @@ class Project(Base):
     cover_image_id: Mapped[int | None] = mapped_column(
         ForeignKey("images.id", ondelete="SET NULL"), nullable=True
     )
+    logo_image_id: Mapped[int | None] = mapped_column(
+        ForeignKey("images.id", ondelete="SET NULL"), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
-    cover_image: Mapped["Image | None"] = relationship("Image", lazy="joined")
+    cover_image: Mapped["Image | None"] = relationship("Image", lazy="joined", foreign_keys=[cover_image_id])
+    logo_image: Mapped["Image | None"] = relationship("Image", lazy="joined", foreign_keys=[logo_image_id])
     updates: Mapped[list["ProjectUpdate"]] = relationship(
         "ProjectUpdate",
         back_populates="project",
