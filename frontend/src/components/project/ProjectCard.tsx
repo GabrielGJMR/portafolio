@@ -126,7 +126,7 @@ export function ProjectCard({
                 rel="noreferrer"
                 className="text-bone-100/60 hover:text-bone-100"
               >
-                Demo
+                Ir
               </a>
             )}
           </div>

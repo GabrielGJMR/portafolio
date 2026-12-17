@@ -96,7 +96,7 @@ export function ProjectDetail() {
         )}
         {project.demo_url && (
           <a href={project.demo_url} target="_blank" rel="noreferrer" className="text-bone-100 hover:text-gold-400">
-            Demo ↗
+            Ir ↗
           </a>
         )}
       </div>
