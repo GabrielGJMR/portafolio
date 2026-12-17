@@ -16,11 +16,9 @@ const MAX_VISIBLE_TECH = 4
 export function ProjectCard({
   project,
   index = 0,
-  featured = false,
 }: {
   project: ProjectPublic
   index?: number
-  featured?: boolean
 }) {
   const cover = imageUrl(project.cover_image_id)
   const logo = imageUrl(project.logo_image_id)
@@ -34,7 +32,7 @@ export function ProjectCard({
     >
       <Link
         to={`/proyectos/${project.id}`}
-        className={`relative block w-full overflow-hidden rounded-t-[var(--radius-card)] bg-white/5 ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}
+        className="relative block aspect-video w-full overflow-hidden rounded-t-[var(--radius-card)] bg-white/5"
       >
         {cover ? (
           <img
@@ -68,16 +66,12 @@ export function ProjectCard({
                 <img src={logo} alt="" aria-hidden="true" className="h-6 max-w-full object-contain" />
               </span>
             )}
-            <h3
-              className={`font-display text-bone-100 transition-colors duration-200 group-hover:text-gold-400 ${featured ? 'text-2xl' : 'text-lg'}`}
-            >
+            <h3 className="font-display text-lg text-bone-100 transition-colors duration-200 group-hover:text-gold-400">
               {project.title}
             </h3>
           </Link>
 
-          <p className="text-sm leading-relaxed text-bone-100/70">
-            {featured ? project.description || project.summary : project.summary}
-          </p>
+          <p className="text-sm leading-relaxed text-bone-100/70">{project.summary}</p>
         </div>
 
         {project.technologies.length > 0 && (

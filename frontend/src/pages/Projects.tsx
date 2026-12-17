@@ -65,15 +65,10 @@ export function Projects() {
           </div>
         )}
         {!error && projects !== null && projects.length > 0 && (
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-fr">
-            {projects.map((project, index) => {
-              const isFeatured = projects.length >= 3 && index === 0
-              return (
-                <div key={project.id} className={`h-full ${isFeatured ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''}`}>
-                  <ProjectCard project={project} index={index} featured={isFeatured} />
-                </div>
-              )
-            })}
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
           </div>
         )}
       </div>
